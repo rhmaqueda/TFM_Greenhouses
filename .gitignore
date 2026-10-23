@@ -1,0 +1,16 @@
+# Archivos temporales de RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Datos originales y procesados
+data/
+
+# Archivos de secuenciación
+*.fastq
+*.fastq.gz
+
+# Archivos temporales del sistema
+.DS_Store
+Thumbs.db
