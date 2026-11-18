@@ -1299,3 +1299,339 @@ resumen_solarizacion_sin_FUN <- pca_manejo_invernaderos %>%
   )
 
 print(resumen_solarizacion_sin_FUN, width = Inf)
+# =====================================================
+# 89. Cultivo, enarenado y nanoburbujas por invernadero
+# =====================================================
+
+# Comprobar variación dentro de cada invernadero
+consistencia_manejo_2 <- soil %>%
+  group_by(Greenhouse_id) %>%
+  summarise(
+    n_cultivos = n_distinct(Crop),
+    n_enarenado = n_distinct(Sand_mulching),
+    n_nanoburbujas = n_distinct(Nanobubbles),
+    .groups = "drop"
+  )
+
+# Mostrar posibles discrepancias
+consistencia_manejo_2 %>%
+  filter(
+    n_cultivos > 1 |
+      n_enarenado > 1 |
+      n_nanoburbujas > 1
+  )
+
+# =====================================================
+# 90. Distribución de nuevas prácticas por invernadero
+# =====================================================
+
+manejo_invernadero_2 <- soil %>%
+  group_by(Greenhouse_id) %>%
+  summarise(
+    Crop = first(Crop),
+    Sand_mulching = first(Sand_mulching),
+    Nanobubbles = first(Nanobubbles),
+    .groups = "drop"
+  )
+
+# Frecuencias por invernadero
+table(manejo_invernadero_2$Crop)
+
+table(manejo_invernadero_2$Sand_mulching)
+
+table(manejo_invernadero_2$Nanobubbles)
+
+# =====================================================
+# 92. Relación entre variables de fertilización orgánica
+# =====================================================
+
+# Lugar y forma de aplicación
+table(
+  soil$Where_Organic_fertilizers,
+  soil$How_organic_fertilizers
+)
+
+# Aplicación de estiércol/compost y lugar
+table(
+  soil$Manure_or_compost,
+  soil$Where_Organic_fertilizers
+)
+
+# Aplicación de estiércol/compost y forma
+table(
+  soil$Manure_or_compost,
+  soil$How_organic_fertilizers
+)
+
+soil %>%
+  filter(
+    Manure_or_compost == "No",
+    How_organic_fertilizers != "No"
+  ) %>%
+  select(
+    Code,
+    Owner_id,
+    Greenhouse_id,
+    Manure_or_compost,
+    Where_Organic_fertilizers,
+    How_organic_fertilizers
+  )
+
+soil %>%
+  group_by(Greenhouse_id) %>%
+  summarise(
+    n_where = n_distinct(Where_Organic_fertilizers),
+    n_how = n_distinct(How_organic_fertilizers),
+    .groups = "drop"
+  ) %>%
+  filter(n_where > 1 | n_how > 1)
+# 95. Frecuencia de las modalidades de fertilization by greenhouse##
+soil %>%
+  distinct(
+    Greenhouse_id,
+    Where_Organic_fertilizers,
+    How_organic_fertilizers
+  ) %>%
+  {
+    list(
+      lugar = table(.$Where_Organic_fertilizers),
+      forma = table(.$How_organic_fertilizers)
+    )
+  }
+
+# Preparar tabla de manejo adicional por invernadero
+
+manejo_adicional <- soil %>%
+  distinct(
+    Greenhouse_id,
+    Crop,
+    Where_Organic_fertilizers,
+    How_organic_fertilizers
+  )
+
+# Incorporar las variables a las coordenadas del PCA
+# Partimos de la tabla de puntuaciones y del manejo ya analizado
+# para evitar duplicar columnas si ejecutamos el script varias veces.
+
+pca_manejo_invernaderos <- scores_invernaderos %>%
+  left_join(tabla_manejo, by = "Greenhouse_id") %>%
+  left_join(manejo_adicional, by = "Greenhouse_id")
+
+# Verificar dimensiones y valores ausentes
+
+dim(pca_manejo_invernaderos)
+colSums(is.na(pca_manejo_invernaderos))
+
+
+
+# ============================================================
+# MANEJO AGRÍCOLA: CULTIVO E INCORPORACIÓN DE MATERIA ORGÁNICA
+# ============================================================
+
+# Comprobar que las variables son constantes por invernadero
+
+consistencia_manejo_adicional <- soil %>%
+  group_by(Greenhouse_id) %>%
+  summarise(
+    n_crop = n_distinct(Crop),
+    n_where = n_distinct(Where_Organic_fertilizers),
+    n_how = n_distinct(How_organic_fertilizers),
+    .groups = "drop"
+  )
+
+consistencia_manejo_adicional %>%
+  filter(n_crop > 1 | n_where > 1 | n_how > 1)
+
+
+
+
+# ============================================================
+# PCA EDÁFICO SEGÚN CULTIVO Y MANEJO DE MATERIA ORGÁNICA
+# ============================================================
+
+# Función para representar las variables de manejo en el PCA
+
+grafico_pca_manejo <- function(variable, titulo, leyenda) {
+  
+  ggplot(
+    pca_manejo_invernaderos,
+    aes(x = PC1, y = PC2, color = .data[[variable]])
+  ) +
+    geom_hline(
+      yintercept = 0,
+      linetype = "dashed",
+      color = "grey70"
+    ) +
+    geom_vline(
+      xintercept = 0,
+      linetype = "dashed",
+      color = "grey70"
+    ) +
+    geom_point(size = 3, alpha = 0.85) +
+    labs(
+      title = titulo,
+      x = "PC1 (46.88%)",
+      y = "PC2 (14.89%)",
+      color = leyenda
+    ) +
+    theme_bw()
+}
+
+
+p_crop <- grafico_pca_manejo(
+  "Crop",
+  "PCA edáfico según el tipo de cultivo",
+  "Cultivo"
+)
+
+p_where <- grafico_pca_manejo(
+  "Where_Organic_fertilizers",
+  "PCA edáfico según el lugar de incorporación de materia orgánica",
+  "Lugar de incorporación"
+)
+
+p_how <- grafico_pca_manejo(
+  "How_organic_fertilizers",
+  "PCA edáfico según la forma de incorporación de materia orgánica",
+  "Forma de incorporación"
+)
+
+# Comprobar que se han creado correctamente
+sapply(
+  c("p_crop", "p_where", "p_how"),
+  exists
+)
+
+# ============================================================
+# RESÚMENES DESCRIPTIVOS DEL PCA SEGÚN MANEJO AGRÍCOLA
+# ============================================================
+
+# Función para resumir PC1 y PC2 por categoría de manejo
+
+resumen_pca_manejo <- function(variable) {
+  
+  pca_manejo_invernaderos %>%
+    group_by(.data[[variable]]) %>%
+    summarise(
+      n = n(),
+      PC1_media = round(mean(PC1), 2),
+      PC1_mediana = round(median(PC1), 2),
+      PC2_media = round(mean(PC2), 2),
+      PC2_mediana = round(median(PC2), 2),
+      .groups = "drop"
+    )
+}
+
+# Resumen según cultivo
+resumen_crop <- resumen_pca_manejo("Crop")
+
+# Resumen según lugar de incorporación
+resumen_where <- resumen_pca_manejo("Where_Organic_fertilizers")
+
+# Resumen según forma de incorporación
+resumen_how <- resumen_pca_manejo("How_organic_fertilizers")
+
+# Mostrar resultados
+resumen_crop
+resumen_where
+resumen_how
+
+# Guardar los tres gráficos en alta resolución
+
+ggsave(
+  "results/figures/Crop_PCA.png",
+  plot = p_crop,
+  width = 9,
+  height = 6,
+  dpi = 300
+)
+
+ggsave(
+  "results/figures/Where_Organic_PCA.png",
+  plot = p_where,
+  width = 9,
+  height = 6,
+  dpi = 300
+)
+
+ggsave(
+  "results/figures/How_Organic_PCA.png",
+  plot = p_how,
+  width = 9,
+  height = 6,
+  dpi = 300
+)
+
+# Comprobar que los archivos existen
+file.exists(c(
+  "results/figures/Crop_PCA.png",
+  "results/figures/Where_Organic_PCA.png",
+  "results/figures/How_Organic_PCA.png"
+))
+
+# ============================================================
+# ANÁLISIS DE SENSIBILIDAD: FUN2 Y FUN3
+# ============================================================
+
+# Excluir temporalmente FUN2 y FUN3 de los resúmenes.
+# Se conservan las coordenadas del PCA original.
+
+pca_sin_FUN2_FUN3 <- pca_manejo_invernaderos %>%
+  filter(!Greenhouse_id %in% c("FUN2", "FUN3"))
+
+# Resumir la forma de incorporación de materia orgánica
+
+sensibilidad_forma <- pca_sin_FUN2_FUN3 %>%
+  group_by(How_organic_fertilizers) %>%
+  summarise(
+    n = n(),
+    PC1_media = round(mean(PC1), 2),
+    PC1_mediana = round(median(PC1), 2),
+    PC2_media = round(mean(PC2), 2),
+    PC2_mediana = round(median(PC2), 2),
+    .groups = "drop"
+  )
+
+# Mostrar resultados
+
+sensibilidad_forma
+
+# ============================================================
+# EXPORTACIÓN DE TABLAS: CULTIVO Y MANEJO ORGÁNICO
+# ============================================================
+
+# Resumen del PCA según cultivo
+write.csv(
+  resumen_crop,
+  "results/PCA_resumen_crop.csv",
+  row.names = FALSE
+)
+
+# Resumen según lugar de incorporación
+write.csv(
+  resumen_where,
+  "results/PCA_resumen_where_organic.csv",
+  row.names = FALSE
+)
+
+# Resumen según forma de incorporación
+write.csv(
+  resumen_how,
+  "results/PCA_resumen_how_organic.csv",
+  row.names = FALSE
+)
+
+# Sensibilidad excluyendo FUN2 y FUN3
+write.csv(
+  sensibilidad_forma,
+  "results/PCA_sensibilidad_how_sin_FUN2_FUN3.csv",
+  row.names = FALSE
+)
+
+# Comprobar que se han guardado los cuatro archivos
+file.exists(c(
+  "results/PCA_resumen_crop.csv",
+  "results/PCA_resumen_where_organic.csv",
+  "results/PCA_resumen_how_organic.csv",
+  "results/PCA_sensibilidad_how_sin_FUN2_FUN3.csv"
+))
