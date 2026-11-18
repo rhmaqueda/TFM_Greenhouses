@@ -975,3 +975,327 @@ write.csv(
 
 # Comprobar que se ha guardado
 file.exists("results/pca_invernaderos_varianza.csv")
+
+# =====================================================
+# 65. Exploración de las prácticas de manejo
+# =====================================================
+
+# Solarización
+table(soil$Solarization_time, useNA = "ifany")
+
+# Incorporación de restos de cultivo
+table(soil$Crop_residues, useNA = "ifany")
+
+# Aplicación de estiércol o compost
+table(soil$Manure_or_compost, useNA = "ifany")
+
+# =====================================================
+# 66. Consistencia de las prácticas por invernadero
+# =====================================================
+
+consistencia_manejo <- soil %>%
+  group_by(Greenhouse_id) %>%
+  summarise(
+    n_solarizacion = n_distinct(Solarization_time),
+    n_restos = n_distinct(Crop_residues),
+    n_estiercol = n_distinct(Manure_or_compost),
+    .groups = "drop"
+  )
+
+# Mostrar solo invernaderos con más de una categoría
+consistencia_manejo %>%
+  filter(
+    n_solarizacion > 1 |
+      n_restos > 1 |
+      n_estiercol > 1
+  )
+
+# =====================================================
+# 67. Distribución de prácticas por invernadero
+# =====================================================
+
+manejo_invernadero <- soil %>%
+  group_by(Greenhouse_id) %>%
+  summarise(
+    Solarization_time = first(Solarization_time),
+    Crop_residues = first(Crop_residues),
+    Manure_or_compost = first(Manure_or_compost),
+    .groups = "drop"
+  )
+
+# Número de invernaderos por categoría
+table(manejo_invernadero$Solarization_time)
+
+table(manejo_invernadero$Crop_residues)
+
+table(manejo_invernadero$Manure_or_compost)
+
+# =====================================================
+# 68. Asociación entre prácticas de manejo
+# =====================================================
+
+# Restos de cultivo y estiércol/compost
+table(
+  manejo_invernadero$Crop_residues,
+  manejo_invernadero$Manure_or_compost
+)
+
+# Solarización y estiércol/compost
+table(
+  manejo_invernadero$Solarization_time,
+  manejo_invernadero$Manure_or_compost
+)
+
+# Solarización y restos de cultivo
+table(
+  manejo_invernadero$Solarization_time,
+  manejo_invernadero$Crop_residues
+)
+
+# =====================================================
+# 69. Consistencia del manejo entre propietarios
+# =====================================================
+
+manejo_propietarios <- soil %>%
+  distinct(
+    Owner_id,
+    Greenhouse_id,
+    Solarization_time,
+    Crop_residues,
+    Manure_or_compost
+  ) %>%
+  group_by(Owner_id) %>%
+  summarise(
+    n_invernaderos = n_distinct(Greenhouse_id),
+    n_solarizacion = n_distinct(Solarization_time),
+    n_restos = n_distinct(Crop_residues),
+    n_estiercol = n_distinct(Manure_or_compost),
+    .groups = "drop"
+  )
+
+# Mostrar propietarios con varios invernaderos
+manejo_propietarios %>%
+  filter(n_invernaderos > 1)
+
+# =====================================================
+# 70. Tabla de prácticas de manejo por invernadero
+# =====================================================
+
+tabla_manejo <- soil %>%
+  distinct(
+    Owner_id,
+    Greenhouse_id,
+    Solarization_time,
+    Crop_residues,
+    Manure_or_compost
+  ) %>%
+  arrange(Owner_id, Greenhouse_id)
+
+print(tabla_manejo, n = Inf)
+
+# =====================================================
+# 72. Integración del PCA edáfico y las prácticas de manejo
+# =====================================================
+
+# Cargar las coordenadas del PCA por invernadero
+pca_scores <- read.csv(
+  "results/pca_invernaderos_scores.csv"
+)
+
+# Unir las coordenadas con las prácticas de manejo
+pca_manejo <- pca_scores %>%
+  left_join(
+    tabla_manejo,
+    by = "Greenhouse_id"
+  )
+
+# Comprobar las dimensiones
+dim(pca_manejo)
+
+# Comprobar si hay invernaderos sin información de manejo
+colSums(is.na(pca_manejo))
+
+# Visualizar las primeras filas
+head(pca_manejo)
+
+# =====================================================
+# 73. PCA edáfico según aplicación de estiércol/compost
+# =====================================================
+
+library(ggplot2)
+
+grafico_pca_estiercol <- ggplot(
+  pca_manejo_invernaderos,
+  aes(
+    x = PC1,
+    y = PC2,
+    color = Manure_or_compost
+  )
+) +
+  geom_point(size = 3, alpha = 0.85) +
+  geom_text(
+    aes(label = Greenhouse_id),
+    vjust = -0.8,
+    size = 3,
+    show.legend = FALSE
+  ) +
+  labs(
+    title = "PCA edáfico por invernadero",
+    subtitle = "Aplicación de estiércol o compost",
+    x = "PC1 (46,88 %)",
+    y = "PC2 (14,89 %)",
+    color = "Estiércol/compost"
+  ) +
+  theme_bw()
+
+print(grafico_pca_estiercol)
+
+# =====================================================
+# 74. Resumen del PCA según estiércol o compost
+# =====================================================
+
+resumen_pca_estiercol <- pca_manejo_invernaderos %>%
+  group_by(Manure_or_compost) %>%
+  summarise(
+    n_invernaderos = n(),
+    media_PC1 = mean(PC1),
+    mediana_PC1 = median(PC1),
+    sd_PC1 = sd(PC1),
+    media_PC2 = mean(PC2),
+    mediana_PC2 = median(PC2),
+    sd_PC2 = sd(PC2),
+    .groups = "drop"
+  )
+
+print(resumen_pca_estiercol, width = Inf)
+
+# =====================================================
+# 75. Sensibilidad de PC1 a FUN3 y FUN2
+# =====================================================
+
+resumen_sensibilidad <- pca_manejo_invernaderos %>%
+  filter(!Greenhouse_id %in% c("FUN3", "FUN2")) %>%
+  group_by(Manure_or_compost) %>%
+  summarise(
+    n_invernaderos = n(),
+    media_PC1 = mean(PC1),
+    mediana_PC1 = median(PC1),
+    sd_PC1 = sd(PC1),
+    .groups = "drop"
+  )
+
+print(resumen_sensibilidad, width = Inf)
+# =====================================================
+# 76. PCA edáfico según incorporación de restos de cultivo
+# =====================================================
+
+grafico_pca_restos <- ggplot(
+  pca_manejo_invernaderos,
+  aes(
+    x = PC1,
+    y = PC2,
+    color = Crop_residues
+  )
+) +
+  geom_point(size = 3, alpha = 0.85) +
+  geom_text(
+    aes(label = Greenhouse_id),
+    vjust = -0.8,
+    size = 3,
+    show.legend = FALSE
+  ) +
+  labs(
+    title = "PCA edáfico por invernadero",
+    subtitle = "Incorporación de restos de cultivo",
+    x = "PC1 (46,88 %)",
+    y = "PC2 (14,89 %)",
+    color = "Restos de cultivo"
+  ) +
+  theme_bw()
+
+print(grafico_pca_restos)
+
+# =====================================================
+# 77. Resumen del PCA según restos de cultivo
+# =====================================================
+
+resumen_pca_restos <- pca_manejo_invernaderos %>%
+  group_by(Crop_residues) %>%
+  summarise(
+    n_invernaderos = n(),
+    media_PC1 = mean(PC1),
+    mediana_PC1 = median(PC1),
+    sd_PC1 = sd(PC1),
+    media_PC2 = mean(PC2),
+    mediana_PC2 = median(PC2),
+    sd_PC2 = sd(PC2),
+    .groups = "drop"
+  )
+
+print(resumen_pca_restos, width = Inf)
+
+# =====================================================
+# 78. PCA edáfico según solarización
+# =====================================================
+
+grafico_pca_solarizacion <- ggplot(
+  pca_manejo_invernaderos,
+  aes(
+    x = PC1,
+    y = PC2,
+    color = Solarization_time
+  )
+) +
+  geom_point(size = 3, alpha = 0.85) +
+  geom_text(
+    aes(label = Greenhouse_id),
+    vjust = -0.8,
+    size = 3,
+    show.legend = FALSE
+  ) +
+  labs(
+    title = "PCA edáfico por invernadero",
+    subtitle = "Categoría de solarización",
+    x = "PC1 (46,88 %)",
+    y = "PC2 (14,89 %)",
+    color = "Solarización"
+  ) +
+  theme_bw()
+
+print(grafico_pca_solarizacion)
+
+# =====================================================
+# 79. Resumen del PCA según solarización
+# =====================================================
+
+resumen_pca_solarizacion <- pca_manejo_invernaderos %>%
+  group_by(Solarization_time) %>%
+  summarise(
+    n_invernaderos = n(),
+    media_PC1 = mean(PC1),
+    mediana_PC1 = median(PC1),
+    sd_PC1 = sd(PC1),
+    media_PC2 = mean(PC2),
+    mediana_PC2 = median(PC2),
+    sd_PC2 = sd(PC2),
+    .groups = "drop"
+  )
+
+print(resumen_pca_solarizacion, width = Inf)
+
+# =====================================================
+# 80. Sensibilidad del PCA según solarización
+# =====================================================
+
+resumen_solarizacion_sin_FUN <- pca_manejo_invernaderos %>%
+  filter(!Greenhouse_id %in% c("FUN2", "FUN3")) %>%
+  group_by(Solarization_time) %>%
+  summarise(
+    n_invernaderos = n(),
+    media_PC1 = mean(PC1),
+    mediana_PC1 = median(PC1),
+    sd_PC1 = sd(PC1),
+    .groups = "drop"
+  )
+
+print(resumen_solarizacion_sin_FUN, width = Inf)
