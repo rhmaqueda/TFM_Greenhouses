@@ -1,0 +1,4 @@
+"estrategia","n","gl_numerador","gl_denominador","F_global","p_global","singular","convergencia_ok"
+"Original_ajustado",74,2,18.6444250124522,4.42164223524552,0.0268146613608375,FALSE,TRUE
+"Rarefactado_ajustado",74,2,18.7747410990554,4.65536968379873,0.0228073444236067,FALSE,TRUE
+"Rarefactado_sin_ajuste",74,2,13.1328123012329,8.87159551424438,0.003648665988926,FALSE,TRUE

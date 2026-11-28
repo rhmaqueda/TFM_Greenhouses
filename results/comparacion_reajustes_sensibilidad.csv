@@ -1,0 +1,8 @@
+"estrategia","variable","propietario_excluido","estructura_original","estructura_final","F_original","F_final","p_original","p_final","diferencia_p","cambio_significacion"
+"Original_ajustado","Solarization_time","ArM","(1 | Owner_id/Greenhouse_id)","(1 | Greenhouse_id)",14.3604024607689,14.3604220614651,9.67899723934688e-05,9.67885911989684e-05,-1.3811945003922e-09,FALSE
+"Rarefactado_ajustado","Solarization_time","ArM","(1 | Owner_id/Greenhouse_id)","(1 | Greenhouse_id)",14.7544207662146,14.754420252301,8.18837431306076e-05,8.18837733562603e-05,3.02256526963285e-11,FALSE
+"Rarefactado_sin_ajuste","Solarization_time","ArM","(1 | Owner_id/Greenhouse_id)","(1 | Owner_id)",14.2757918937058,14.2757919482917,0.000143574364818657,0.000143574345866259,-1.89523975127007e-11,FALSE
+"Rarefactado_sin_ajuste","Solarization_time","FLF","(1 | Owner_id/Greenhouse_id)","(1 | Owner_id)",9.63831270917954,9.63831036043194,0.00124596637485364,0.00124596518153627,-1.19331736983183e-09,FALSE
+"Rarefactado_sin_ajuste","Solarization_time","JV","(1 | Owner_id/Greenhouse_id)","(1 | Owner_id)",1.15060698594041,1.15060697976562,0.345200486502963,0.345200488518604,2.0156407098959e-09,FALSE
+"Rarefactado_sin_ajuste","Solarization_time","MA","(1 | Owner_id/Greenhouse_id)","(1 | Owner_id)",8.3367838703395,8.33678382992773,0.00251097459043341,0.00251097460407192,1.36385065567513e-11,FALSE
+"Rarefactado_sin_ajuste","Crop_residues","JV","(1 | Owner_id/Greenhouse_id)","(1 | Owner_id)",0.000887419857465092,0.00088741991269186,0.976631483545643,0.976631482807963,-7.37679139994896e-10,FALSE

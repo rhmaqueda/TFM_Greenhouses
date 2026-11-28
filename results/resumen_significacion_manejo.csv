@@ -1,0 +1,7 @@
+"marcador","estrategia","n_modelos","significativos_nominales","significativos_BH","p_minimo","p_BH_minimo"
+"16S","Original_ajustado",7,2,0,0.0268146613608375,0.117556934522794
+"ITS","Original_ajustado",7,0,0,0.289973860596997,0.844253462288221
+"16S","Rarefactado_ajustado",7,2,0,0.0228073444236067,0.114024804741272
+"ITS","Rarefactado_ajustado",7,0,0,0.290486004597655,0.848922564505086
+"16S","Rarefactado_sin_ajuste",7,2,2,0.003648665988926,0.021692233659165
+"ITS","Rarefactado_sin_ajuste",7,0,0,0.314342237742073,0.887288588364906
