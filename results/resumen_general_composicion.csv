@@ -1,0 +1,3 @@
+"marcador","n_muestras","n_invernaderos","n_propietarios","n_ASV","lecturas_totales","n_categorias_filo","n_categorias_familia","filo_dominante","abundancia_media_filo_dominante","categoria_familia_dominante","abundancia_media_familia_dominante","n_categorias_heatmap","cobertura_media_heatmap"
+"16S",74,26,18,22886,2660572,55,691,"Proteobacteria",17.3839500114894,"No_clasificado_en_Familia (Dominio: Bacteria)",6.02127679222256,53,61.2387311494194
+"ITS",74,26,18,5575,3969797,12,160,"Ascomycota",82.0597547889392,"Orbiliaceae",57.2682020721116,25,96.6730619522601

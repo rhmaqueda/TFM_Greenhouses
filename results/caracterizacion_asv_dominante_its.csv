@@ -1,0 +1,4 @@
+"muestra","lecturas_ASV","lecturas_totales","abundancia_relativa","Owner_id","Greenhouse_id","Solarization_time","Crop_residues","Crop","Sand_mulching","Manure_or_compost","Where_Organic_fertilizers","How_organic_fertilizers","Texture","pH","EC","TOC","TN"
+"27MA3C",1170,12837,9.11427903715821,"MA","MA2","Recent","No","No_crop","Yes","No","No","No","Sandy clay loam",8.97,0.52,4.01487738947134,0.58
+"37ABC1",263,82248,0.319764614337127,"AB","AB2","Previous","Yes","Pepper","Yes","Yes","Sand","Sand_Mixed","Loam",9.02,0.5,7.93718280733388,0.97
+"39ABC2",422,109146,0.386638081102377,"AB","AB2","Previous","Yes","Pepper","Yes","Yes","Sand","Sand_Mixed","Sandy clay loam",9.17,0.61,6.42547643192089,0.77

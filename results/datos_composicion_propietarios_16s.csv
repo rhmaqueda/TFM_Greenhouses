@@ -1,0 +1,325 @@
+"taxon","Owner_id","abundancia_relativa","marcador","n_invernaderos","n_muestras"
+"Proteobacteria","AB",14.3447469141021,"16S",2,6
+"Firmicutes","AB",5.3514937981891,"16S",2,6
+"Chloroflexi","AB",6.44838739207627,"16S",2,6
+"Patescibacteria","AB",20.1572951384645,"16S",2,6
+"Bacteroidota","AB",9.54248670088631,"16S",2,6
+"Acidobacteriota","AB",2.88214324864262,"16S",2,6
+"Planctomycetota","AB",3.40686110846144,"16S",2,6
+"No_clasificado_en_Filo (Dominio: Bacteria)","AB",8.29348784837291,"16S",2,6
+"Actinobacteriota","AB",3.07947158266899,"16S",2,6
+"Gemmatimonadota","AB",8.67989546496042,"16S",2,6
+"Verrucomicrobiota","AB",2.93389345545114,"16S",2,6
+"Myxococcota","AB",1.2739573395589,"16S",2,6
+"Nitrospirota","AB",0.99962372628073,"16S",2,6
+"Methylomirabilota","AB",0.244405980530846,"16S",2,6
+"MBNT15","AB",2.19186549589612,"16S",2,6
+"Crenarchaeota","AB",1.81934125741259,"16S",2,6
+"No_clasificado_en_Filo (Dominio: Archaea)","AB",0.784137793252005,"16S",2,6
+"Otros filos","AB",7.56650575479305,"16S",2,6
+"Proteobacteria","AM",14.9640546349301,"16S",1,3
+"Firmicutes","AM",9.92489554957338,"16S",1,3
+"Chloroflexi","AM",13.2875993760856,"16S",1,3
+"Patescibacteria","AM",1.92097903356326,"16S",1,3
+"Bacteroidota","AM",1.33395089922149,"16S",1,3
+"Acidobacteriota","AM",9.15358310916915,"16S",1,3
+"Planctomycetota","AM",3.24691502235754,"16S",1,3
+"No_clasificado_en_Filo (Dominio: Bacteria)","AM",26.0168711630367,"16S",1,3
+"Actinobacteriota","AM",7.80206133810737,"16S",1,3
+"Gemmatimonadota","AM",3.45569459244154,"16S",1,3
+"Verrucomicrobiota","AM",0.54201901230898,"16S",1,3
+"Myxococcota","AM",1.26988723111989,"16S",1,3
+"Nitrospirota","AM",0.302917232325285,"16S",1,3
+"Methylomirabilota","AM",2.27031710378302,"16S",1,3
+"MBNT15","AM",0.669768293441075,"16S",1,3
+"Crenarchaeota","AM",0.248786129439982,"16S",1,3
+"No_clasificado_en_Filo (Dominio: Archaea)","AM",0,"16S",1,3
+"Otros filos","AM",3.58970027909568,"16S",1,3
+"Proteobacteria","ArM",11.8365869135769,"16S",1,3
+"Firmicutes","ArM",2.70775497989563,"16S",1,3
+"Chloroflexi","ArM",11.1152542542422,"16S",1,3
+"Patescibacteria","ArM",15.5040876652251,"16S",1,3
+"Bacteroidota","ArM",7.38414455514081,"16S",1,3
+"Acidobacteriota","ArM",5.99096236925459,"16S",1,3
+"Planctomycetota","ArM",6.6185318592356,"16S",1,3
+"No_clasificado_en_Filo (Dominio: Bacteria)","ArM",8.16107056221002,"16S",1,3
+"Actinobacteriota","ArM",3.49622599660094,"16S",1,3
+"Gemmatimonadota","ArM",5.3919579146257,"16S",1,3
+"Verrucomicrobiota","ArM",4.1903129068616,"16S",1,3
+"Myxococcota","ArM",1.80655123230527,"16S",1,3
+"Nitrospirota","ArM",0.872601070150875,"16S",1,3
+"Methylomirabilota","ArM",0.681655556786959,"16S",1,3
+"MBNT15","ArM",1.03124805521509,"16S",1,3
+"Crenarchaeota","ArM",2.87460583293763,"16S",1,3
+"No_clasificado_en_Filo (Dominio: Archaea)","ArM",1.22345105090356,"16S",1,3
+"Otros filos","ArM",9.11299722483154,"16S",1,3
+"Proteobacteria","FAO",13.854371733497,"16S",1,3
+"Firmicutes","FAO",35.2179798972143,"16S",1,3
+"Chloroflexi","FAO",12.3496372208719,"16S",1,3
+"Patescibacteria","FAO",0.524943964197937,"16S",1,3
+"Bacteroidota","FAO",5.49093477094817,"16S",1,3
+"Acidobacteriota","FAO",3.69876781430972,"16S",1,3
+"Planctomycetota","FAO",3.65353684781872,"16S",1,3
+"No_clasificado_en_Filo (Dominio: Bacteria)","FAO",2.64592109531044,"16S",1,3
+"Actinobacteriota","FAO",10.457013451695,"16S",1,3
+"Gemmatimonadota","FAO",4.16672366041449,"16S",1,3
+"Verrucomicrobiota","FAO",0.62340442347082,"16S",1,3
+"Myxococcota","FAO",1.81043567759046,"16S",1,3
+"Nitrospirota","FAO",0.522869601553068,"16S",1,3
+"Methylomirabilota","FAO",1.08504023756953,"16S",1,3
+"MBNT15","FAO",0.618309100676033,"16S",1,3
+"Crenarchaeota","FAO",0.0397349403156344,"16S",1,3
+"No_clasificado_en_Filo (Dominio: Archaea)","FAO",0.0145789016785617,"16S",1,3
+"Otros filos","FAO",3.22579666086823,"16S",1,3
+"Proteobacteria","FAOT",14.4160048021356,"16S",1,3
+"Firmicutes","FAOT",31.0096971105188,"16S",1,3
+"Chloroflexi","FAOT",16.0113977049651,"16S",1,3
+"Patescibacteria","FAOT",0.479455017581863,"16S",1,3
+"Bacteroidota","FAOT",5.49366519610418,"16S",1,3
+"Acidobacteriota","FAOT",3.67446630247707,"16S",1,3
+"Planctomycetota","FAOT",2.66889769014863,"16S",1,3
+"No_clasificado_en_Filo (Dominio: Bacteria)","FAOT",2.42888063873305,"16S",1,3
+"Actinobacteriota","FAOT",12.1543531036782,"16S",1,3
+"Gemmatimonadota","FAOT",3.77059114695352,"16S",1,3
+"Verrucomicrobiota","FAOT",0.316829415000509,"16S",1,3
+"Myxococcota","FAOT",1.73006561216614,"16S",1,3
+"Nitrospirota","FAOT",0.400122217321203,"16S",1,3
+"Methylomirabilota","FAOT",1.05043165775653,"16S",1,3
+"MBNT15","FAOT",0.875487188550995,"16S",1,3
+"Crenarchaeota","FAOT",0.00800862018754732,"16S",1,3
+"No_clasificado_en_Filo (Dominio: Archaea)","FAOT",0.00873667656823345,"16S",1,3
+"Otros filos","FAOT",3.50290989915279,"16S",1,3
+"Proteobacteria","FFG",17.8762599192016,"16S",1,3
+"Firmicutes","FFG",20.1814032556903,"16S",1,3
+"Chloroflexi","FFG",7.59660832902885,"16S",1,3
+"Patescibacteria","FFG",2.00425127015592,"16S",1,3
+"Bacteroidota","FFG",0.58365498234953,"16S",1,3
+"Acidobacteriota","FFG",12.7679100652477,"16S",1,3
+"Planctomycetota","FFG",7.31115669210862,"16S",1,3
+"No_clasificado_en_Filo (Dominio: Bacteria)","FFG",4.19579937971727,"16S",1,3
+"Actinobacteriota","FFG",9.76908359628184,"16S",1,3
+"Gemmatimonadota","FFG",6.14112447583848,"16S",1,3
+"Verrucomicrobiota","FFG",1.03893299992073,"16S",1,3
+"Myxococcota","FFG",1.53270235720925,"16S",1,3
+"Nitrospirota","FFG",0.860315859603693,"16S",1,3
+"Methylomirabilota","FFG",2.82377654689967,"16S",1,3
+"MBNT15","FFG",0.555242137269437,"16S",1,3
+"Crenarchaeota","FFG",0.00771692352197966,"16S",1,3
+"No_clasificado_en_Filo (Dominio: Archaea)","FFG",0.0177214068265391,"16S",1,3
+"Otros filos","FFG",4.73633980312866,"16S",1,3
+"Proteobacteria","FJAO",18.625122893938,"16S",1,3
+"Firmicutes","FJAO",22.500010573231,"16S",1,3
+"Chloroflexi","FJAO",12.1421786935716,"16S",1,3
+"Patescibacteria","FJAO",0.597009607872292,"16S",1,3
+"Bacteroidota","FJAO",2.86620781004651,"16S",1,3
+"Acidobacteriota","FJAO",4.9729107198251,"16S",1,3
+"Planctomycetota","FJAO",4.806169846139,"16S",1,3
+"No_clasificado_en_Filo (Dominio: Bacteria)","FJAO",3.79600457943304,"16S",1,3
+"Actinobacteriota","FJAO",14.0477386472001,"16S",1,3
+"Gemmatimonadota","FJAO",6.09911792712343,"16S",1,3
+"Verrucomicrobiota","FJAO",0.362881916577232,"16S",1,3
+"Myxococcota","FJAO",1.52498114112531,"16S",1,3
+"Nitrospirota","FJAO",1.16925364750733,"16S",1,3
+"Methylomirabilota","FJAO",2.04324538959429,"16S",1,3
+"MBNT15","FJAO",1.21033600427445,"16S",1,3
+"Crenarchaeota","FJAO",0.0789520754737621,"16S",1,3
+"No_clasificado_en_Filo (Dominio: Archaea)","FJAO",0.00306196654801546,"16S",1,3
+"Otros filos","FJAO",3.15481656051955,"16S",1,3
+"Proteobacteria","FLF",20.5488493414323,"16S",2,6
+"Firmicutes","FLF",1.74234676718533,"16S",2,6
+"Chloroflexi","FLF",7.55160336535009,"16S",2,6
+"Patescibacteria","FLF",5.41069287534733,"16S",2,6
+"Bacteroidota","FLF",3.57081837488108,"16S",2,6
+"Acidobacteriota","FLF",18.8409532668539,"16S",2,6
+"Planctomycetota","FLF",5.23075016044217,"16S",2,6
+"No_clasificado_en_Filo (Dominio: Bacteria)","FLF",6.31687814838019,"16S",2,6
+"Actinobacteriota","FLF",2.76671057434127,"16S",2,6
+"Gemmatimonadota","FLF",9.03365631930788,"16S",2,6
+"Verrucomicrobiota","FLF",2.92224406356188,"16S",2,6
+"Myxococcota","FLF",2.41005647887712,"16S",2,6
+"Nitrospirota","FLF",4.91148865311948,"16S",2,6
+"Methylomirabilota","FLF",2.49732301144226,"16S",2,6
+"MBNT15","FLF",0.567751892077492,"16S",2,6
+"Crenarchaeota","FLF",0.748831072115554,"16S",2,6
+"No_clasificado_en_Filo (Dominio: Archaea)","FLF",0.0722553175899958,"16S",2,6
+"Otros filos","FLF",4.85679031769461,"16S",2,6
+"Proteobacteria","FMG",25.4582443351973,"16S",2,6
+"Firmicutes","FMG",6.15071404804892,"16S",2,6
+"Chloroflexi","FMG",5.96898046707086,"16S",2,6
+"Patescibacteria","FMG",8.76187724806893,"16S",2,6
+"Bacteroidota","FMG",12.7998871972121,"16S",2,6
+"Acidobacteriota","FMG",8.0016048090523,"16S",2,6
+"Planctomycetota","FMG",3.99767153695306,"16S",2,6
+"No_clasificado_en_Filo (Dominio: Bacteria)","FMG",3.41304855784712,"16S",2,6
+"Actinobacteriota","FMG",6.60661907169895,"16S",2,6
+"Gemmatimonadota","FMG",2.6750202385867,"16S",2,6
+"Verrucomicrobiota","FMG",2.96677753191617,"16S",2,6
+"Myxococcota","FMG",1.51912783518054,"16S",2,6
+"Nitrospirota","FMG",4.25708128948074,"16S",2,6
+"Methylomirabilota","FMG",0.915385725942347,"16S",2,6
+"MBNT15","FMG",0.632409002641891,"16S",2,6
+"Crenarchaeota","FMG",0.446518084861001,"16S",2,6
+"No_clasificado_en_Filo (Dominio: Archaea)","FMG",0.00963620492240021,"16S",2,6
+"Otros filos","FMG",5.41939681531866,"16S",2,6
+"Proteobacteria","FRM",23.4722539705374,"16S",1,3
+"Firmicutes","FRM",18.7878147732592,"16S",1,3
+"Chloroflexi","FRM",4.56966184545271,"16S",1,3
+"Patescibacteria","FRM",2.35123519961591,"16S",1,3
+"Bacteroidota","FRM",18.0437954484109,"16S",1,3
+"Acidobacteriota","FRM",6.17571343823934,"16S",1,3
+"Planctomycetota","FRM",4.30422725091081,"16S",1,3
+"No_clasificado_en_Filo (Dominio: Bacteria)","FRM",1.80752019283456,"16S",1,3
+"Actinobacteriota","FRM",8.6074459398754,"16S",1,3
+"Gemmatimonadota","FRM",4.89640009124005,"16S",1,3
+"Verrucomicrobiota","FRM",1.49485410225702,"16S",1,3
+"Myxococcota","FRM",1.37241763796923,"16S",1,3
+"Nitrospirota","FRM",0.162570328094348,"16S",1,3
+"Methylomirabilota","FRM",0.411222489927394,"16S",1,3
+"MBNT15","FRM",0.308924550729834,"16S",1,3
+"Crenarchaeota","FRM",0,"16S",1,3
+"No_clasificado_en_Filo (Dominio: Archaea)","FRM",0.0213210524071468,"16S",1,3
+"Otros filos","FRM",3.21262168823877,"16S",1,3
+"Proteobacteria","FSO",16.8691391434697,"16S",1,3
+"Firmicutes","FSO",27.9387888435954,"16S",1,3
+"Chloroflexi","FSO",12.1139526105816,"16S",1,3
+"Patescibacteria","FSO",0.5600499099413,"16S",1,3
+"Bacteroidota","FSO",3.36903046158056,"16S",1,3
+"Acidobacteriota","FSO",3.95016136797479,"16S",1,3
+"Planctomycetota","FSO",4.26433712793126,"16S",1,3
+"No_clasificado_en_Filo (Dominio: Bacteria)","FSO",4.87035795335423,"16S",1,3
+"Actinobacteriota","FSO",12.7040089684153,"16S",1,3
+"Gemmatimonadota","FSO",4.85859959642926,"16S",1,3
+"Verrucomicrobiota","FSO",0.522725329818716,"16S",1,3
+"Myxococcota","FSO",2.31082507825855,"16S",1,3
+"Nitrospirota","FSO",0.572419373608875,"16S",1,3
+"Methylomirabilota","FSO",1.05141212644382,"16S",1,3
+"MBNT15","FSO",1.09220593332671,"16S",1,3
+"Crenarchaeota","FSO",0.0468092712359784,"16S",1,3
+"No_clasificado_en_Filo (Dominio: Archaea)","FSO",0,"16S",1,3
+"Otros filos","FSO",2.90517690403389,"16S",1,3
+"Proteobacteria","FUN",25.9370072978047,"16S",3,3
+"Firmicutes","FUN",5.78568847036681,"16S",3,3
+"Chloroflexi","FUN",6.70280221008959,"16S",3,3
+"Patescibacteria","FUN",8.3065057127391,"16S",3,3
+"Bacteroidota","FUN",8.26585694245215,"16S",3,3
+"Acidobacteriota","FUN",8.89804870458415,"16S",3,3
+"Planctomycetota","FUN",4.69623856459807,"16S",3,3
+"No_clasificado_en_Filo (Dominio: Bacteria)","FUN",5.34086486023461,"16S",3,3
+"Actinobacteriota","FUN",4.70004932060094,"16S",3,3
+"Gemmatimonadota","FUN",8.37971778184099,"16S",3,3
+"Verrucomicrobiota","FUN",3.36543724608365,"16S",3,3
+"Myxococcota","FUN",2.05933428204126,"16S",3,3
+"Nitrospirota","FUN",1.20954832378897,"16S",3,3
+"Methylomirabilota","FUN",0.970364517727343,"16S",3,3
+"MBNT15","FUN",0.872970051750921,"16S",3,3
+"Crenarchaeota","FUN",0.82660677458759,"16S",3,3
+"No_clasificado_en_Filo (Dominio: Archaea)","FUN",0.0617581390748051,"16S",3,3
+"Otros filos","FUN",3.6212007996344,"16S",3,3
+"Proteobacteria","JH",17.620303669155,"16S",1,6
+"Firmicutes","JH",3.18031799435878,"16S",1,6
+"Chloroflexi","JH",3.89019170822069,"16S",1,6
+"Patescibacteria","JH",18.6378867505021,"16S",1,6
+"Bacteroidota","JH",6.80971254379771,"16S",1,6
+"Acidobacteriota","JH",5.8202218682542,"16S",1,6
+"Planctomycetota","JH",7.76630413255903,"16S",1,6
+"No_clasificado_en_Filo (Dominio: Bacteria)","JH",2.43871123737464,"16S",1,6
+"Actinobacteriota","JH",1.39126026055205,"16S",1,6
+"Gemmatimonadota","JH",8.73087310181092,"16S",1,6
+"Verrucomicrobiota","JH",5.06687956387548,"16S",1,6
+"Myxococcota","JH",1.94952029212776,"16S",1,6
+"Nitrospirota","JH",1.48827959911622,"16S",1,6
+"Methylomirabilota","JH",0.0767609776883577,"16S",1,6
+"MBNT15","JH",1.60414171100838,"16S",1,6
+"Crenarchaeota","JH",3.04501347106257,"16S",1,6
+"No_clasificado_en_Filo (Dominio: Archaea)","JH",0.287351348457243,"16S",1,6
+"Otros filos","JH",10.1962697700789,"16S",1,6
+"Proteobacteria","JV",15.860993779741,"16S",2,6
+"Firmicutes","JV",1.6534781140475,"16S",2,6
+"Chloroflexi","JV",15.7172625786829,"16S",2,6
+"Patescibacteria","JV",4.26195118771577,"16S",2,6
+"Bacteroidota","JV",7.32035182721707,"16S",2,6
+"Acidobacteriota","JV",6.53239797186568,"16S",2,6
+"Planctomycetota","JV",9.87569738913942,"16S",2,6
+"No_clasificado_en_Filo (Dominio: Bacteria)","JV",6.90761893369208,"16S",2,6
+"Actinobacteriota","JV",5.42062113356926,"16S",2,6
+"Gemmatimonadota","JV",5.90033402987669,"16S",2,6
+"Verrucomicrobiota","JV",3.22176616299067,"16S",2,6
+"Myxococcota","JV",1.92383181832064,"16S",2,6
+"Nitrospirota","JV",1.19547900766646,"16S",2,6
+"Methylomirabilota","JV",3.50700835893131,"16S",2,6
+"MBNT15","JV",2.95074182534301,"16S",2,6
+"Crenarchaeota","JV",2.95299590184367,"16S",2,6
+"No_clasificado_en_Filo (Dominio: Archaea)","JV",0.0933211399319937,"16S",2,6
+"Otros filos","JV",4.70414883942488,"16S",2,6
+"Proteobacteria","MA",8.81061144340858,"16S",2,6
+"Firmicutes","MA",14.5513616688996,"16S",2,6
+"Chloroflexi","MA",16.5957010198121,"16S",2,6
+"Patescibacteria","MA",2.76952337456162,"16S",2,6
+"Bacteroidota","MA",3.9178037116121,"16S",2,6
+"Acidobacteriota","MA",5.94400888566029,"16S",2,6
+"Planctomycetota","MA",4.81875852344833,"16S",2,6
+"No_clasificado_en_Filo (Dominio: Bacteria)","MA",8.62674084246771,"16S",2,6
+"Actinobacteriota","MA",6.4342590232202,"16S",2,6
+"Gemmatimonadota","MA",2.34374224394895,"16S",2,6
+"Verrucomicrobiota","MA",1.3892059986688,"16S",2,6
+"Myxococcota","MA",1.60476691947665,"16S",2,6
+"Nitrospirota","MA",0.996119547782374,"16S",2,6
+"Methylomirabilota","MA",2.8282390443942,"16S",2,6
+"MBNT15","MA",2.66670224559499,"16S",2,6
+"Crenarchaeota","MA",1.35962172513147,"16S",2,6
+"No_clasificado_en_Filo (Dominio: Archaea)","MA",0.0515608196697161,"16S",2,6
+"Otros filos","MA",14.2912729622423,"16S",2,6
+"Proteobacteria","MC",12.9661575305386,"16S",2,2
+"Firmicutes","MC",3.44114520977411,"16S",2,2
+"Chloroflexi","MC",8.02963647908151,"16S",2,2
+"Patescibacteria","MC",3.33646266432402,"16S",2,2
+"Bacteroidota","MC",11.8555661628702,"16S",2,2
+"Acidobacteriota","MC",7.08885629745684,"16S",2,2
+"Planctomycetota","MC",12.8770777832397,"16S",2,2
+"No_clasificado_en_Filo (Dominio: Bacteria)","MC",7.23581772763213,"16S",2,2
+"Actinobacteriota","MC",3.92663872152844,"16S",2,2
+"Gemmatimonadota","MC",5.91892993336258,"16S",2,2
+"Verrucomicrobiota","MC",4.24232654347568,"16S",2,2
+"Myxococcota","MC",2.29833415620592,"16S",2,2
+"Nitrospirota","MC",1.81655250415336,"16S",2,2
+"Methylomirabilota","MC",1.75532809154571,"16S",2,2
+"MBNT15","MC",2.23463507999072,"16S",2,2
+"Crenarchaeota","MC",3.30387154139145,"16S",2,2
+"No_clasificado_en_Filo (Dominio: Archaea)","MC",0.535184241297634,"16S",2,2
+"Otros filos","MC",7.13747933213135,"16S",2,2
+"Proteobacteria","PO",19.983873450396,"16S",1,6
+"Firmicutes","PO",2.49160623637579,"16S",1,6
+"Chloroflexi","PO",4.84804374037134,"16S",1,6
+"Patescibacteria","PO",12.3524168603491,"16S",1,6
+"Bacteroidota","PO",17.0461537224767,"16S",1,6
+"Acidobacteriota","PO",8.59482788597844,"16S",1,6
+"Planctomycetota","PO",11.5248419821211,"16S",1,6
+"No_clasificado_en_Filo (Dominio: Bacteria)","PO",3.49637767812676,"16S",1,6
+"Actinobacteriota","PO",2.91696811317294,"16S",1,6
+"Gemmatimonadota","PO",2.02781229666552,"16S",1,6
+"Verrucomicrobiota","PO",5.51906931178976,"16S",1,6
+"Myxococcota","PO",1.01798961603898,"16S",1,6
+"Nitrospirota","PO",1.48760004759027,"16S",1,6
+"Methylomirabilota","PO",0.344654327981278,"16S",1,6
+"MBNT15","PO",0.1826824005908,"16S",1,6
+"Crenarchaeota","PO",0.627652705681287,"16S",1,6
+"No_clasificado_en_Filo (Dominio: Archaea)","PO",0.0338956637390338,"16S",1,6
+"Otros filos","PO",5.50353396055488,"16S",1,6
+"Proteobacteria","RA",17.0539480870894,"16S",1,3
+"Firmicutes","RA",1.76034492964609,"16S",1,3
+"Chloroflexi","RA",11.6500751050424,"16S",1,3
+"Patescibacteria","RA",14.5122403311987,"16S",1,3
+"Bacteroidota","RA",9.64744670494348,"16S",1,3
+"Acidobacteriota","RA",5.43665193602777,"16S",1,3
+"Planctomycetota","RA",7.19717996698104,"16S",1,3
+"No_clasificado_en_Filo (Dominio: Bacteria)","RA",5.451932139015,"16S",1,3
+"Actinobacteriota","RA",3.80886875617653,"16S",1,3
+"Gemmatimonadota","RA",5.3857422844059,"16S",1,3
+"Verrucomicrobiota","RA",3.41667782912491,"16S",1,3
+"Myxococcota","RA",1.56712216988118,"16S",1,3
+"Nitrospirota","RA",1.47997249292751,"16S",1,3
+"Methylomirabilota","RA",0.94942768474959,"16S",1,3
+"MBNT15","RA",1.37550851986593,"16S",1,3
+"Crenarchaeota","RA",1.36740731024409,"16S",1,3
+"No_clasificado_en_Filo (Dominio: Archaea)","RA",0.229467485463298,"16S",1,3
+"Otros filos","RA",7.70998626721717,"16S",1,3

@@ -1,0 +1,26 @@
+"taxon","Reino","Filo","Clase","Orden","Familia"
+"Orbiliaceae","Fungi","Ascomycota","Orbiliomycetes","Orbiliales","Orbiliaceae"
+"No_clasificado_en_Familia (Filo: Ascomycota)","Fungi","Ascomycota",NA,NA,NA
+"Cladosporiaceae","Fungi","Ascomycota","Dothideomycetes","Cladosporiales","Cladosporiaceae"
+"Malasseziaceae","Fungi","Basidiomycota","Malasseziomycetes","Malasseziales","Malasseziaceae"
+"Filobasidiaceae","Fungi","Basidiomycota","Tremellomycetes","Filobasidiales","Filobasidiaceae"
+"Psathyrellaceae","Fungi","Basidiomycota","Agaricomycetes","Agaricales","Psathyrellaceae"
+"No_clasificado_en_Familia (Reino: Fungi)","Fungi",NA,NA,NA,NA
+"Sporidiobolaceae","Fungi","Basidiomycota","Microbotryomycetes","Sporidiobolales","Sporidiobolaceae"
+"Ceratobasidiaceae","Fungi","Basidiomycota","Agaricomycetes","Cantharellales","Ceratobasidiaceae"
+"Wallemiaceae","Fungi","Basidiomycota","Wallemiomycetes","Wallemiales","Wallemiaceae"
+"Microascaceae","Fungi","Ascomycota","Sordariomycetes","Microascales","Microascaceae"
+"Mortierellaceae","Fungi","Mortierellomycota","Mortierellomycetes","Mortierellales","Mortierellaceae"
+"Aspergillaceae","Fungi","Ascomycota","Eurotiomycetes","Eurotiales","Aspergillaceae"
+"Debaryomycetaceae","Fungi","Ascomycota","Saccharomycetes","Saccharomycetales","Debaryomycetaceae"
+"Onygenaceae","Fungi","Ascomycota","Eurotiomycetes","Onygenales","Onygenaceae"
+"Gymnoascaceae","Fungi","Ascomycota","Eurotiomycetes","Onygenales","Gymnoascaceae"
+"No_clasificado_en_Familia (Orden: GS16)","Fungi","Aphelidiomycota","Aphelidiomycetes","GS16",NA
+"Olpidiaceae","Fungi","Olpidiomycota","Olpidiomycetes","Olpidiales","Olpidiaceae"
+"Glomeraceae","Fungi","Glomeromycota","Glomeromycetes","Glomerales","Glomeraceae"
+"Sclerotiniaceae","Fungi","Ascomycota","Leotiomycetes","Helotiales","Sclerotiniaceae"
+"No_clasificado_en_Familia (Filo: Basidiomycota)","Fungi","Basidiomycota",NA,NA,NA
+"No_clasificado_en_Familia (Clase: Chytridiomycetes)","Fungi","Chytridiomycota","Chytridiomycetes",NA,NA
+"Plectosphaerellaceae","Fungi","Ascomycota","Sordariomycetes","Glomerellales","Plectosphaerellaceae"
+"Nectriaceae","Fungi","Ascomycota","Sordariomycetes","Hypocreales","Nectriaceae"
+"Didymellaceae","Fungi","Ascomycota","Dothideomycetes","Pleosporales","Didymellaceae"

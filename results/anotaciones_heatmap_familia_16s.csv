@@ -1,0 +1,54 @@
+"taxon","Dominio","Filo","Clase","Orden","Familia"
+"No_clasificado_en_Familia (Dominio: Bacteria)","Bacteria",NA,NA,NA,NA
+"Bacillaceae","Bacteria","Firmicutes","Bacilli","Bacillales","Bacillaceae"
+"Gemmatimonadaceae","Bacteria","Gemmatimonadota","Gemmatimonadetes","Gemmatimonadales","Gemmatimonadaceae"
+"Nitrosomonadaceae","Bacteria","Proteobacteria","Gammaproteobacteria","Burkholderiales","Nitrosomonadaceae"
+"No_clasificado_en_Familia (Clase: Gammaproteobacteria)","Bacteria","Proteobacteria","Gammaproteobacteria",NA,NA
+"Microscillaceae","Bacteria","Bacteroidota","Bacteroidia","Cytophagales","Microscillaceae"
+"Phycisphaeraceae","Bacteria","Planctomycetota","Phycisphaerae","Phycisphaerales","Phycisphaeraceae"
+"No_clasificado_en_Familia (Orden: Actinomarinales)","Bacteria","Actinobacteriota","Acidimicrobiia","Actinomarinales",NA
+"Nitrospiraceae","Bacteria","Nitrospirota","Nitrospiria","Nitrospirales","Nitrospiraceae"
+"A4b","Bacteria","Chloroflexi","Anaerolineae","SBR1031","A4b"
+"BSV26","Bacteria","Bacteroidota","Kryptonia","Kryptoniales","BSV26"
+"Vicinamibacteraceae","Bacteria","Acidobacteriota","Vicinamibacteria","Vicinamibacterales","Vicinamibacteraceae"
+"Rokubacteriales","Bacteria","Methylomirabilota","Methylomirabilia","Rokubacteriales","Rokubacteriales"
+"No_clasificado_en_Familia (Clase: Alphaproteobacteria)","Bacteria","Proteobacteria","Alphaproteobacteria",NA,NA
+"No_clasificado_en_Familia (Clase: Parcubacteria)","Bacteria","Patescibacteria","Parcubacteria",NA,NA
+"MBNT15","Bacteria","MBNT15","MBNT15","MBNT15","MBNT15"
+"Pedosphaeraceae","Bacteria","Verrucomicrobiota","Verrucomicrobiae","Pedosphaerales","Pedosphaeraceae"
+"Paenibacillaceae","Bacteria","Firmicutes","Bacilli","Paenibacillales","Paenibacillaceae"
+"No_clasificado_en_Familia (Clase: Anaerolineae)","Bacteria","Chloroflexi","Anaerolineae",NA,NA
+"S0134_terrestrial_group","Bacteria","Gemmatimonadota","S0134_terrestrial_group","S0134_terrestrial_group","S0134_terrestrial_group"
+"Pirellulaceae","Bacteria","Planctomycetota","Planctomycetes","Pirellulales","Pirellulaceae"
+"No_clasificado_en_Familia (Orden: Vicinamibacterales)","Bacteria","Acidobacteriota","Vicinamibacteria","Vicinamibacterales",NA
+"Pyrinomonadaceae","Bacteria","Acidobacteriota","Blastocatellia","Pyrinomonadales","Pyrinomonadaceae"
+"Anaerolineaceae","Bacteria","Chloroflexi","Anaerolineae","Anaerolineales","Anaerolineaceae"
+"RCP2-54","Bacteria","RCP2-54","RCP2-54","RCP2-54","RCP2-54"
+"Nitrosopumilaceae","Archaea","Crenarchaeota","Nitrososphaeria","Nitrosopumilales","Nitrosopumilaceae"
+"KD4-96","Bacteria","Chloroflexi","KD4-96","KD4-96","KD4-96"
+"Dongiaceae","Bacteria","Proteobacteria","Alphaproteobacteria","Dongiales","Dongiaceae"
+"11-24","Bacteria","Acidobacteriota","Blastocatellia","11-24","11-24"
+"Flavobacteriaceae","Bacteria","Bacteroidota","Bacteroidia","Flavobacteriales","Flavobacteriaceae"
+"Pseudomonadaceae","Bacteria","Proteobacteria","Gammaproteobacteria","Pseudomonadales","Pseudomonadaceae"
+"Saccharimonadales","Bacteria","Patescibacteria","Saccharimonadia","Saccharimonadales","Saccharimonadales"
+"S085","Bacteria","Chloroflexi","Dehalococcoidia","S085","S085"
+"Candidatus_Kaiserbacteria","Bacteria","Patescibacteria","Parcubacteria","Candidatus_Kaiserbacteria","Candidatus_Kaiserbacteria"
+"BD2-11_terrestrial_group","Bacteria","Gemmatimonadota","BD2-11_terrestrial_group","BD2-11_terrestrial_group","BD2-11_terrestrial_group"
+"SBR1031","Bacteria","Chloroflexi","Anaerolineae","SBR1031","SBR1031"
+"Micromonosporaceae","Bacteria","Actinobacteriota","Actinobacteria","Micromonosporales","Micromonosporaceae"
+"Chitinophagaceae","Bacteria","Bacteroidota","Bacteroidia","Chitinophagales","Chitinophagaceae"
+"Haliangiaceae","Bacteria","Myxococcota","Polyangia","Haliangiales","Haliangiaceae"
+"TRA3-20","Bacteria","Proteobacteria","Gammaproteobacteria","Burkholderiales","TRA3-20"
+"No_clasificado_en_Familia (Orden: Burkholderiales)","Bacteria","Proteobacteria","Gammaproteobacteria","Burkholderiales",NA
+"No_clasificado_en_Familia (Filo: Firmicutes)","Bacteria","Firmicutes",NA,NA,NA
+"Gemmataceae","Bacteria","Planctomycetota","Planctomycetes","Gemmatales","Gemmataceae"
+"WD2101_soil_group","Bacteria","Planctomycetota","Phycisphaerae","Tepidisphaerales","WD2101_soil_group"
+"Acidiferrobacteraceae","Bacteria","Proteobacteria","Gammaproteobacteria","Acidiferrobacterales","Acidiferrobacteraceae"
+"Balneolaceae","Bacteria","Bacteroidota","Rhodothermia","Balneolales","Balneolaceae"
+"Thermaceae","Bacteria","Deinococcota","Deinococci","Thermales","Thermaceae"
+"Candidatus_Azambacteria","Bacteria","Patescibacteria","Parcubacteria","Candidatus_Azambacteria","Candidatus_Azambacteria"
+"Hyphomicrobiaceae","Bacteria","Proteobacteria","Alphaproteobacteria","Rhizobiales","Hyphomicrobiaceae"
+"No_clasificado_en_Familia (Orden: Ardenticatenales)","Bacteria","Chloroflexi","Anaerolineae","Ardenticatenales",NA
+"Thermoactinomycetaceae","Bacteria","Firmicutes","Bacilli","Thermoactinomycetales","Thermoactinomycetaceae"
+"No_clasificado_en_Familia (Orden: Acidobacteriales)","Bacteria","Acidobacteriota","Acidobacteriae","Acidobacteriales",NA
+"GAL15","Bacteria","GAL15","GAL15","GAL15","GAL15"

@@ -1,0 +1,73 @@
+"taxon","Owner_id","abundancia_relativa","marcador","n_invernaderos","n_muestras"
+"Ascomycota","AB",76.4955351451616,"ITS",2,6
+"Basidiomycota","AB",20.1591893968535,"ITS",2,6
+"No_clasificado_en_Filo (Reino: Fungi)","AB",3.3016576711567,"ITS",2,6
+"Otros filos","AB",0.0436177868281502,"ITS",2,6
+"Ascomycota","AM",98.9139867511842,"ITS",1,3
+"Basidiomycota","AM",0.70103130743269,"ITS",1,3
+"No_clasificado_en_Filo (Reino: Fungi)","AM",0.365432515170805,"ITS",1,3
+"Otros filos","AM",0.0195494262122997,"ITS",1,3
+"Ascomycota","ArM",91.2256197455581,"ITS",1,3
+"Basidiomycota","ArM",6.93191890621852,"ITS",1,3
+"No_clasificado_en_Filo (Reino: Fungi)","ArM",0.833589101323944,"ITS",1,3
+"Otros filos","ArM",1.0088722468994,"ITS",1,3
+"Ascomycota","FAO",91.8144700194447,"ITS",1,3
+"Basidiomycota","FAO",3.29336473725933,"ITS",1,3
+"No_clasificado_en_Filo (Reino: Fungi)","FAO",0.00299083653697939,"ITS",1,3
+"Otros filos","FAO",4.88917440675903,"ITS",1,3
+"Ascomycota","FAOT",76.1208834407173,"ITS",1,3
+"Basidiomycota","FAOT",23.0576538810068,"ITS",1,3
+"No_clasificado_en_Filo (Reino: Fungi)","FAOT",0,"ITS",1,3
+"Otros filos","FAOT",0.821462678275899,"ITS",1,3
+"Ascomycota","FFG",51.4518919873692,"ITS",1,3
+"Basidiomycota","FFG",44.0936346394466,"ITS",1,3
+"No_clasificado_en_Filo (Reino: Fungi)","FFG",0.0947677623481262,"ITS",1,3
+"Otros filos","FFG",4.35970561083605,"ITS",1,3
+"Ascomycota","FJAO",53.1043987892896,"ITS",1,3
+"Basidiomycota","FJAO",41.1455933527244,"ITS",1,3
+"No_clasificado_en_Filo (Reino: Fungi)","FJAO",0.934438664980016,"ITS",1,3
+"Otros filos","FJAO",4.81556919300601,"ITS",1,3
+"Ascomycota","FLF",83.1197471970021,"ITS",2,6
+"Basidiomycota","FLF",13.0603226708404,"ITS",2,6
+"No_clasificado_en_Filo (Reino: Fungi)","FLF",1.6552551155505,"ITS",2,6
+"Otros filos","FLF",2.16467501660696,"ITS",2,6
+"Ascomycota","FMG",88.5254073978797,"ITS",2,6
+"Basidiomycota","FMG",3.39671382757727,"ITS",2,6
+"No_clasificado_en_Filo (Reino: Fungi)","FMG",5.73035092494911,"ITS",2,6
+"Otros filos","FMG",2.34752784959387,"ITS",2,6
+"Ascomycota","FRM",92.5837392138868,"ITS",1,3
+"Basidiomycota","FRM",7.042905433107,"ITS",1,3
+"No_clasificado_en_Filo (Reino: Fungi)","FRM",0.146717862670549,"ITS",1,3
+"Otros filos","FRM",0.226637490335641,"ITS",1,3
+"Ascomycota","FSO",94.2093252441124,"ITS",1,3
+"Basidiomycota","FSO",4.89823969477022,"ITS",1,3
+"No_clasificado_en_Filo (Reino: Fungi)","FSO",0.452664310826485,"ITS",1,3
+"Otros filos","FSO",0.439770750290844,"ITS",1,3
+"Ascomycota","FUN",91.828525120654,"ITS",3,3
+"Basidiomycota","FUN",3.14959978511048,"ITS",3,3
+"No_clasificado_en_Filo (Reino: Fungi)","FUN",3.20216407651179,"ITS",3,3
+"Otros filos","FUN",1.81971101772373,"ITS",3,3
+"Ascomycota","JH",95.4442702996136,"ITS",1,6
+"Basidiomycota","JH",3.21721445459909,"ITS",1,6
+"No_clasificado_en_Filo (Reino: Fungi)","JH",0.37331546590439,"ITS",1,6
+"Otros filos","JH",0.965199779882904,"ITS",1,6
+"Ascomycota","JV",92.9044919247371,"ITS",2,6
+"Basidiomycota","JV",5.70499315625517,"ITS",2,6
+"No_clasificado_en_Filo (Reino: Fungi)","JV",0.247366719795541,"ITS",2,6
+"Otros filos","JV",1.14314819921216,"ITS",2,6
+"Ascomycota","MA",50.1849365901775,"ITS",2,6
+"Basidiomycota","MA",47.9489664242041,"ITS",2,6
+"No_clasificado_en_Filo (Reino: Fungi)","MA",0.883900066069861,"ITS",2,6
+"Otros filos","MA",0.982196919548573,"ITS",2,6
+"Ascomycota","MC",92.2737894101711,"ITS",2,2
+"Basidiomycota","MC",7.28734444727264,"ITS",2,2
+"No_clasificado_en_Filo (Reino: Fungi)","MC",0.438866142556281,"ITS",2,2
+"Otros filos","MC",0,"ITS",2,2
+"Ascomycota","PO",85.3165567942174,"ITS",1,6
+"Basidiomycota","PO",4.54112928026617,"ITS",1,6
+"No_clasificado_en_Filo (Reino: Fungi)","PO",4.38875802772526,"ITS",1,6
+"Otros filos","PO",5.75355589779118,"ITS",1,6
+"Ascomycota","RA",77.3900275105906,"ITS",1,3
+"Basidiomycota","RA",4.9929273131386,"ITS",1,3
+"No_clasificado_en_Filo (Reino: Fungi)","RA",4.07408271798816,"ITS",1,3
+"Otros filos","RA",13.5429624582827,"ITS",1,3
