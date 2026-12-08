@@ -1,0 +1,3 @@
+"marcador","n_variables","rho_R2_total","rho_p_valor","diferencia_media_R2_pp","diferencia_maxima_R2_pp","variable_maxima_diferencia","nominales_ambos","significativas_BH_ambos"
+"16S",17,0.941176470588235,0.634297329046075,0.150450792528399,0.980434826222753,"CIC_Ca",1,0
+"ITS",17,0.980392156862745,0.950980392156863,0.0603517769146191,0.243583146381701,"PO4",1,0

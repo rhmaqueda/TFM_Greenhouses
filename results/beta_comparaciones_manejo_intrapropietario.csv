@@ -1,0 +1,8 @@
+"variable","Owner_id","n_invernaderos","n_categorias","invernaderos","categorias"
+"Solarization_time","JV",2,2,"JV1 | JV2","Recent | Previous"
+"Crop","FLF",2,2,"FLF1 | FLF2","Zucchiolo | Zucchini"
+"Crop","FUN",3,2,"FUN1 | FUN2 | FUN3","Tomato | Pepper | Tomato"
+"Crop","JV",2,2,"JV1 | JV2","No_crop | Zucchini"
+"Manure_or_compost","FUN",3,2,"FUN1 | FUN2 | FUN3","No | Yes | Yes"
+"Where_Organic_fertilizers","FUN",3,2,"FUN1 | FUN2 | FUN3","No | Soil | Soil"
+"How_organic_fertilizers","FUN",3,2,"FUN1 | FUN2 | FUN3","No | Open_furrow | Open_furrow"

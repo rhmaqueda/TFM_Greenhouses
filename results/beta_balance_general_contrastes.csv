@@ -1,0 +1,15 @@
+"apartado","estrategia","marcador","n_contrastes","n_significativos_nominales","n_significativos_BH","p_minimo","p_BH_minimo"
+"Edafico","Bray_intrapropietario","16S",17,2,0,0.0260416666666667,0.287760416666667
+"Edafico","Bray_intrapropietario","ITS",17,1,0,0.0364583333333333,0.368923611111111
+"Edafico","Hellinger_intrapropietario","16S",17,4,0,0.0286458333333333,0.188151041666667
+"Edafico","Hellinger_intrapropietario","ITS",17,2,0,0.0364583333333333,0.324652777777778
+"Edafico","Bray_ajustado_profundidad","16S",17,4,0,0.00520833333333333,0.0885416666666667
+"Edafico","Bray_ajustado_profundidad","ITS",17,1,0,0.046875,0.46484375
+"Edafico","Bray_entre_propietarios","16S",17,5,0,0.006,0.102
+"Edafico","Bray_entre_propietarios","ITS",17,1,0,0.0282,0.3077
+"Manejo","Bray_PERMANOVA","16S",7,3,2,0.0013,0.0091
+"Manejo","Bray_PERMANOVA","ITS",7,3,3,0.0013,0.0063
+"Manejo","Hellinger_PERMANOVA","16S",7,3,2,9e-04,0.0063
+"Manejo","Hellinger_PERMANOVA","ITS",7,4,3,6e-04,0.00245
+"Manejo","Bray_PERMDISP","16S",7,0,0,0.1951,0.731
+"Manejo","Bray_PERMDISP","ITS",7,0,0,0.2624,0.9233
