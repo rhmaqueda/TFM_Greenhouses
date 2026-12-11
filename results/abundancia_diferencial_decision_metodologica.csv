@@ -1,0 +1,4 @@
+"metodo","estadistico","finalidad","metodo_principal"
+"M1","F convencional permutacional","Referencia metodologica",FALSE
+"M2","Wald CR2 permutacional","Sensibilidad complementaria",FALSE
+"M3","Wald CR2-HTZ","Inferencia principal",TRUE
