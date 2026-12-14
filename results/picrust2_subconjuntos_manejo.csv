@@ -1,0 +1,8 @@
+"variable","n_propietarios","n_invernaderos","n_categorias","min_propietarios_categoria","gl_residual"
+"Solarization_time",17,24,3,2,14
+"Crop_residues",18,26,2,6,16
+"Crop",14,18,5,2,9
+"Sand_mulching",18,26,2,2,16
+"Manure_or_compost",17,23,2,5,15
+"Where_Organic_fertilizers",17,23,3,4,14
+"How_organic_fertilizers",17,23,5,2,12

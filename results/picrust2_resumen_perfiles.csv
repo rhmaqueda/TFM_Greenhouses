@@ -1,0 +1,4 @@
+"perfil","n_funciones","riqueza_minima","riqueza_mediana","riqueza_maxima","funciones_ubicuas","funciones_prevalencia_menor_20","prevalencia_mediana_pct","abundancia_mediana_pct","ceros_pct"
+"pathways",572,479,521,542,446,26,100,0.0596840419841577,9.48090371167294
+"EC",3116,2489,2752.5,2940,2237,180,100,0.00554291262880682,11.9309765972154
+"KO",9653,7067,8118,8878,6094,875,100,0.00139715655539182,16.544478002056

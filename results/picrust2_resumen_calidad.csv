@@ -1,0 +1,2 @@
+"n_muestras","n_invernaderos","n_propietarios","ASV_originales","ASV_representadas","ASV_no_representadas","cobertura_ASV_pct","cobertura_global_lecturas_pct","cobertura_media_muestras_pct","cobertura_media_invernaderos_pct","NSTI_medio_muestras","NSTI_medio_invernaderos","invernaderos_cobertura_inferior_95"
+74,26,18,22891,22690,201,99.1219256476344,98.9325909840187,98.5467548297892,98.6302246842993,0.176362632371852,0.177656441841822,1
