@@ -1,0 +1,113 @@
+"categoria","ASV","lecturas","ASV_principal","lecturas_principal","lecturas_pct","lecturas_principal_pct"
+"Wood Saprotroph",3800,2330506,3800,2330506,58.6659933709234,58.6659933709234
+"Sin asignacion",1083,699916,0,0,17.6190352722556,0
+"|Undefined Saprotroph|",117,261096,115,261029,6.57258818693221,6.57090159116466
+"Animal Pathogen-Endophyte-Lichen Parasite-Plant Pathogen-|Plant Saprotroph|-Wood Saprotroph",37,170221,0,0,4.28498534549663,0
+"Animal Pathogen-|Undefined Saprotroph|",46,136838,46,136838,3.44463271104662,3.44463271104662
+"Animal Pathogen-Animal Symbiotroph-Endophyte-Plant Pathogen-|Undefined Saprotroph|",8,57954,8,57954,1.45888016586033,1.45888016586033
+"Animal Pathogen",39,42135,39,42135,1.06066735322023,1.06066735322023
+"Plant Pathogen",18,32120,18,32120,0.808559045578111,0.808559045578111
+"|Algal Parasite|-Plant Pathogen",9,27887,9,27887,0.702001435368517,0.702001435368517
+"Undefined Saprotroph",35,25502,10,2118,0.641963660657939,0.053316564711533
+"Endomycorrhizal-Plant Pathogen-Undefined Saprotroph",2,17513,0,0,0.440855995180867,0
+"Endophyte-Plant Saprotroph-|Undefined Saprotroph|",19,17047,19,17047,0.429125344021484,0.429125344021484
+"Animal Pathogen-Endophyte-Plant Saprotroph-|Undefined Saprotroph|-Wood Saprotroph",16,15317,16,15317,0.385575930919051,0.385575930919051
+"|Arbuscular Mycorrhizal|-Endophyte",12,11954,12,11954,0.300918892616461,0.300918892616461
+"Animal Pathogen-Dung Saprotroph-Endophyte-Plant Pathogen-Plant Saprotroph-|Undefined Saprotroph|",9,9561,0,0,0.240679733336623,0
+"Animal Pathogen-Plant Pathogen-Undefined Saprotroph",3,9453,0,0,0.237961041651615,0
+"Dung Saprotroph-|Undefined Saprotroph|",6,8822,6,8822,0.222076833751248,0.222076833751248
+"Endophyte-Litter Saprotroph-Soil Saprotroph-Undefined Saprotroph",11,7404,0,0,0.186381418849948,0
+"Arbuscular Mycorrhizal",10,6718,10,6718,0.16911269203592,0.16911269203592
+"|Wood Saprotroph|",14,5821,14,5821,0.146532447207665,0.146532447207665
+"Epiphyte-|Undefined Saprotroph|",7,4842,7,4842,0.121888010544496,0.121888010544496
+"|Plant Pathogen|",16,4587,16,4587,0.11546887739934,0.11546887739934
+"Animal Pathogen-Endophyte-Lichen Parasite-|Plant Pathogen|-Plant Saprotroph-Undefined Saprotroph-Wood Saprotroph",6,4301,0,0,0.108269379048302,0
+"Animal Pathogen-Dung Saprotroph-Endophyte-Epiphyte-Plant Saprotroph-Wood Saprotroph",3,4166,0,0,0.104871014442043,0
+"Animal Pathogen-Endophyte-|Plant Pathogen|-Plant Saprotroph-Wood Saprotroph",6,3984,0,0,0.100289515491382,0
+"Animal Pathogen-Endophyte-Fungal Parasite-Plant Pathogen-Wood Saprotroph",9,3902,0,0,0.0982253236564691,0
+"Animal Pathogen-Endophyte-Fungal Parasite-Plant Pathogen-|Undefined Saprotroph|-Wood Saprotroph",8,3116,0,0,0.0784392897266935,0
+"Endophyte-|Plant Pathogen|-Plant Saprotroph",1,2588,1,2588,0.0651479081555464,0.0651479081555464
+"Algal Parasite-|Plant Saprotroph|-Undefined Saprotroph",2,2423,2,2423,0.060994351414563,0.060994351414563
+"Animal Parasite-|Undefined Saprotroph|",6,2276,6,2276,0.0572939099544141,0.0572939099544141
+"Animal Pathogen-Endophyte-Epiphyte-|Plant Pathogen|-Plant Saprotroph-Undefined Saprotroph",2,2213,0,0,0.0557080064714931,0
+"Animal Pathogen-Endophyte-Plant Pathogen-Undefined Saprotroph",6,2085,0,0,0.0524858533633363,0
+"|Fungal Parasite|",10,1824,10,1824,0.0459156817912352,0.0459156817912352
+"Plant Pathogen-Undefined Saprotroph-|Wood Saprotroph|",4,1715,4,1715,0.0431718170350704,0.0431718170350704
+"Animal Parasite-|Wood Saprotroph|",30,1714,30,1714,0.0431466439639129,0.0431466439639129
+"Animal Parasite-Undefined Saprotroph-|Wood Saprotroph|",1,1672,1,1672,0.0420893749752989,0.0420893749752989
+"Animal Pathogen-Endophyte-Epiphyte-|Fungal Parasite|-Plant Pathogen-Wood Saprotroph",6,1513,6,1513,0.0380868566612603,0.0380868566612603
+"Animal Pathogen-Endophyte-Fungal Parasite-Lichen Parasite-Plant Pathogen-Wood Saprotroph",2,1465,0,0,0.0368785492457015,0
+"Plant Pathogen-|Wood Saprotroph|",6,1448,6,1448,0.0364506070360244,0.0364506070360244
+"Algal Parasite-Plant Pathogen-|Pollen Saprotroph|",3,1445,3,1445,0.036375087822552,0.036375087822552
+"|Plant Saprotroph|",6,1404,5,832,0.0353429919050955,0.0209439952030196
+"Endophyte-Plant Pathogen",3,1370,3,1370,0.0344871074857413,0.0344871074857413
+"Animal Pathogen-Endophyte-Plant Pathogen-Wood Saprotroph",5,1350,5,1350,0.0339836460625918,0.0339836460625918
+"Plant Saprotroph-|Undefined Saprotroph|",2,1296,2,1296,0.0326243002200882,0.0326243002200882
+"Undefined Saprotroph-|Wood Saprotroph|",10,1285,10,1285,0.0323473964373559,0.0323473964373559
+"|Dung Saprotroph|-Plant Pathogen-Plant Saprotroph",1,1279,1,1279,0.0321963580104111,0.0321963580104111
+"Ectomycorrhizal-Endomycorrhizal-Orchid Mycorrhizal-|Plant Pathogen|-Plant Saprotroph-Undefined Saprotroph",3,1138,0,0,0.028646954977207,0
+"|Plant Saprotroph|-Undefined Saprotroph",10,1116,10,1116,0.0280931474117426,0.0280931474117426
+"Animal Parasite-Dung Saprotroph-Endophyte-Fungal Parasite-Plant Pathogen-|Undefined Saprotroph|-Wood Saprotroph",7,1003,7,1003,0.0252485903709479,0.0252485903709479
+"Dung Saprotroph-Soil Saprotroph",3,967,3,967,0.0243423598092787,0.0243423598092787
+"|Ectomycorrhizal|",3,943,3,943,0.0237382061014993,0.0237382061014993
+"Fungal Parasite-Plant Pathogen-Plant Saprotroph",2,902,2,902,0.0227061101840428,0.0227061101840428
+"|Animal Parasite|-Animal Pathogen-Endophyte-Plant Saprotroph-Undefined Saprotroph",8,835,8,835,0.021019514416492,0.021019514416492
+"|Plant Pathogen|-Plant Saprotroph",6,754,6,754,0.0189804956527365,0.0189804956527365
+"Endophyte-|Plant Pathogen|",1,697,0,0,0.0175456305967604,0
+"Endophyte-|Plant Saprotroph|-Undefined Saprotroph",1,613,1,613,0.0154310926195324,0.0154310926195324
+"|Plant Saprotroph|-Wood Saprotroph",2,572,2,572,0.0143989967020759,0.0143989967020759
+"Plant Pathogen-Plant Saprotroph-|Wood Saprotroph|",1,552,1,552,0.0138955352789264,0.0138955352789264
+"Endophyte",3,417,3,417,0.0104971706726673,0.0104971706726673
+"Fungal Parasite-|Plant Saprotroph|-Undefined Saprotroph",2,383,2,383,0.00964128625331309,0.00964128625331309
+"|Ectomycorrhizal|-Fungal Parasite",2,381,2,381,0.00959094011099814,0.00959094011099814
+"|Fungal Parasite|-Undefined Saprotroph",1,373,0,0,0.00938955554173834,0
+"|Plant Pathogen|-Plant Saprotroph-Wood Saprotroph",2,351,2,351,0.00883574797627388,0.00883574797627388
+"Fungal Parasite",1,347,1,347,0.00873505569164397,0.00873505569164397
+"Plant Pathogen-|Plant Saprotroph|-Undefined Saprotroph-Wood Saprotroph",4,345,4,345,0.00868470954932902,0.00868470954932902
+"Undefined Saprotroph-Wood Saprotroph",2,337,2,337,0.00848332498006922,0.00848332498006922
+"Plant Saprotroph-Undefined Saprotroph-|Wood Saprotroph|",4,331,4,331,0.00833228655312437,0.00833228655312437
+"Endophyte-Soil Saprotroph-Undefined Saprotroph",2,325,0,0,0.00818124812617952,0
+"Animal Pathogen-|Plant Pathogen|-Plant Saprotroph-Undefined Saprotroph",2,323,2,323,0.00813090198386457,0.00813090198386457
+"Animal Pathogen-Plant Pathogen-|Undefined Saprotroph|",2,291,0,0,0.00732536370682535,0
+"Endophyte-Fungal Parasite-Lichen Parasite-|Plant Pathogen|-Plant Saprotroph-Wood Saprotroph",1,256,1,256,0.00644430621631371,0.00644430621631371
+"|Animal Parasite|-Fungal Parasite-Undefined Saprotroph",1,246,1,246,0.00619257550473896,0.00619257550473896
+"Animal Parasite-Animal Pathogen-|Plant Pathogen|-Undefined Saprotroph",2,229,0,0,0.00576463329506187,0
+"Endophyte-|Undefined Saprotroph|",2,215,2,215,0.00541221029885722,0.00541221029885722
+"Endophyte-|Epiphyte|-Fungal Parasite",3,213,3,213,0.00536186415654227,0.00536186415654227
+"Animal Pathogen-Plant Pathogen-Wood Saprotroph",1,202,1,202,0.00508496037381004,0.00508496037381004
+"Fungal Parasite-Undefined Saprotroph",3,169,0,0,0.00425424902561335,0
+"|Endophyte|-Plant Saprotroph-Wood Saprotroph",1,168,1,168,0.00422907595445587,0.00422907595445587
+"|Dung Saprotroph|-Undefined Saprotroph",3,156,3,156,0.00392699910056617,0.00392699910056617
+"|Animal Parasite|-Endophyte-Plant Pathogen-Undefined Saprotroph",2,149,2,149,0.00375078760246384,0.00375078760246384
+"Dung Saprotroph-Plant Saprotroph",1,128,1,128,0.00322215310815686,0.00322215310815686
+"Dung Saprotroph",1,114,1,114,0.0028697301119522,0.0028697301119522
+"Plant Pathogen-Wood Saprotroph",5,108,5,108,0.00271869168500735,0.00271869168500735
+"Plant Pathogen-|Undefined Saprotroph|",1,91,1,91,0.00229074947533026,0.00229074947533026
+"|Epiphyte|-Plant Saprotroph",3,76,3,76,0.00191315340796813,0.00191315340796813
+"|Epiphyte|-Plant Pathogen-Plant Saprotroph",1,75,0,0,0.00188798033681066,0
+"Endophyte-Plant Pathogen-Plant Saprotroph-|Undefined Saprotroph|",2,59,0,0,0.00148521119829105,0
+"Ectomycorrhizal-|Undefined Saprotroph|",2,47,0,0,0.00118313434440135,0
+"|Animal Parasite|-Animal Pathogen-Undefined Saprotroph",3,45,2,34,0.00113278820208639,0.000855884419354165
+"|Epiphyte|-Plant Saprotroph-Undefined Saprotroph",1,43,1,43,0.00108244205977144,0.00108244205977144
+"|Animal Parasite|-Dung Saprotroph-Nematophagous-Wood Saprotroph",2,39,2,39,0.000981749775141542,0.000981749775141542
+"Dung Saprotroph-|Plant Saprotroph|-Wood Saprotroph",2,31,2,31,0.000780365205881738,0.000780365205881738
+"|Plant Pathogen|-Wood Saprotroph",1,30,1,30,0.000755192134724263,0.000755192134724263
+"Lichen Parasite-Wood Saprotroph",1,27,1,27,0.000679672921251837,0.000679672921251837
+"Fungal Parasite-|Plant Pathogen|-Plant Saprotroph-Wood Saprotroph",1,26,1,26,0.000654499850094361,0.000654499850094361
+"Dung Saprotroph-Plant Saprotroph-Wood Saprotroph",1,24,1,24,0.00060415370777941,0.00060415370777941
+"Fish Parasite-|Undefined Saprotroph|",1,20,1,20,0.000503461423149509,0.000503461423149509
+"Animal Pathogen-Wood Saprotroph",1,18,1,18,0.000453115280834558,0.000453115280834558
+"Animal Pathogen-Plant Pathogen",1,16,1,16,0.000402769138519607,0.000402769138519607
+"Clavicipitaceous |Endophyte|-Plant Pathogen-Plant Saprotroph-Undefined Saprotroph-Wood Saprotroph",1,16,1,16,0.000402769138519607,0.000402769138519607
+"Ectomycorrhizal-Undefined Saprotroph",1,16,1,16,0.000402769138519607,0.000402769138519607
+"|Fungal Parasite|-Plant Saprotroph",1,15,1,15,0.000377596067362132,0.000377596067362132
+"|Dung Saprotroph|",1,13,1,13,0.000327249925047181,0.000327249925047181
+"|Dung Saprotroph|-Endophyte-Undefined Saprotroph",1,13,1,13,0.000327249925047181,0.000327249925047181
+"Fungal Parasite-|Undefined Saprotroph|",1,11,1,11,0.00027690378273223,0.00027690378273223
+"|Animal Symbiotroph|-Plant Saprotroph",1,8,1,8,0.000201384569259803,0.000201384569259803
+"|Endophyte|-Plant Saprotroph-Undefined Saprotroph",1,8,1,8,0.000201384569259803,0.000201384569259803
+"Epiphyte",1,8,0,0,0.000201384569259803,0
+"Epiphyte-Plant Saprotroph-Undefined Saprotroph-|Wood Saprotroph|",1,8,0,0,0.000201384569259803,0
+"Ectomycorrhizal-Wood Saprotroph",1,7,1,7,0.000176211498102328,0.000176211498102328
+"Endophyte-Undefined Saprotroph-|Wood Saprotroph|",1,7,1,7,0.000176211498102328,0.000176211498102328
+"|Animal Parasite|-Animal Pathogen-Plant Pathogen",1,5,1,5,0.000125865355787377,0.000125865355787377

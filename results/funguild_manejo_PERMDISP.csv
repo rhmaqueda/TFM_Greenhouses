@@ -1,0 +1,15 @@
+"perfil","variable","n_propietarios","F","p","p_BH"
+"Modos_principal","Solarization_time",16,0.71166994935923,0.5371,0.75194
+"Modos_principal","Crop_residues",17,0.0489560091240568,0.7981,0.7981
+"Modos_principal","Crop",13,1.4176593407896,0.3058,0.75194
+"Modos_principal","Sand_mulching",17,0.667845992710269,0.4822,0.75194
+"Modos_principal","Manure_or_compost",16,2.43434974138444,0.1422,0.75194
+"Modos_principal","Where_Organic_fertilizers",16,0.822555880123574,0.4663,0.75194
+"Modos_principal","How_organic_fertilizers",16,0.599489880088033,0.671,0.782833333333333
+"Gremios_principal","Solarization_time",16,0.360509611666777,0.7602,0.876
+"Gremios_principal","Crop_residues",17,0.142062785726595,0.7176,0.876
+"Gremios_principal","Crop",13,0.302445819510104,0.876,0.876
+"Gremios_principal","Sand_mulching",17,0.110022244454791,0.8342,0.876
+"Gremios_principal","Manure_or_compost",16,1.72357308726949,0.2093,0.876
+"Gremios_principal","Where_Organic_fertilizers",16,1.04295212637923,0.3835,0.876
+"Gremios_principal","How_organic_fertilizers",16,1.01447044094876,0.4324,0.876
