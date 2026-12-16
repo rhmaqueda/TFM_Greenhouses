@@ -1,0 +1,4 @@
+"Escenario","Invernaderos","Correlacion_cofenetica","Numero_grupos","Silueta_media","Correlacion_distancias","Correlacion_dendrogramas"
+"Completo",26,0.819896098525876,4,0.21376466348362,1,1
+"Sin_AM_subconjunto",25,0.811109392282016,2,0.229931880221501,1,1
+"Sin_AM_recalculado",25,0.817585421678475,2,0.236519360512711,0.99955664192127,0.999725489976603
