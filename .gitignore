@@ -14,3 +14,18 @@ data/
 # Archivos temporales del sistema
 .DS_Store
 Thumbs.db
+
+# Copias de seguridad y entornos de trabajo
+/backups/
+*.RData
+*.rds
+
+# Archivos gráficos temporales de R
+/Rplots.pdf
+
+# Informes técnicos PROSUELO y FIGURA
+/results/PROSUELO/
+/results/FIGURA/
+
+# Documentación interna de validación
+/results/control_informes_tecnicos/

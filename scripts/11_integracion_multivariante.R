@@ -7737,43 +7737,757 @@ print(
 # 10.8.1. Selección de rutas para el heatmap funcional
 # ------------------------------------------------------------
 
-
 # Selección de las rutas con mayores desviaciones positivas
 # respecto a la abundancia global
 
 rutas_seleccionadas_heatmap_MetaCyc_integracion <- unique(
-  
   rutas_caracteristicas_MetaCyc_integracion$Ruta_MetaCyc
-  
 )
-
-
-# Número de rutas seleccionadas
 
 n_rutas_heatmap_MetaCyc_integracion <- length(
-  
   rutas_seleccionadas_heatmap_MetaCyc_integracion
-  
 )
-
 
 # Validación de la selección
 
 stopifnot(
-  
   n_rutas_heatmap_MetaCyc_integracion > 0,
-  
   n_rutas_heatmap_MetaCyc_integracion <= 40,
-  
   all(
-    
     rutas_seleccionadas_heatmap_MetaCyc_integracion %in%
       colnames(matriz_MetaCyc_integracion)
+  ),
+  !anyDuplicated(
+    rutas_seleccionadas_heatmap_MetaCyc_integracion
+  )
+)
+
+print(n_rutas_heatmap_MetaCyc_integracion)
+
+# ------------------------------------------------------------
+# 10.8.2. Importación de las anotaciones originales de MetaCyc
+# ------------------------------------------------------------
+
+archivo_anotaciones_MetaCyc_integracion <- file.path(
+  "data",
+  "raw",
+  "PICRUST2",
+  "annotations",
+  "metacyc-pwy_name.txt.gz"
+)
+
+stopifnot(
+  file.exists(archivo_anotaciones_MetaCyc_integracion)
+)
+
+# Importación del archivo de anotaciones
+
+anotaciones_MetaCyc_integracion <- read.delim(
+  archivo_anotaciones_MetaCyc_integracion,
+  header = FALSE,
+  sep = "\t",
+  quote = "",
+  comment.char = "",
+  stringsAsFactors = FALSE,
+  check.names = FALSE,
+  colClasses = "character"
+)
+
+# Validación de la estructura del archivo
+
+stopifnot(
+  ncol(anotaciones_MetaCyc_integracion) == 2
+)
+
+# Asignación de nombres a las columnas
+
+colnames(anotaciones_MetaCyc_integracion) <- c(
+  "Ruta_MetaCyc",
+  "Descripcion"
+)
+
+# Eliminación de espacios innecesarios
+
+anotaciones_MetaCyc_integracion$Ruta_MetaCyc <- trimws(
+  anotaciones_MetaCyc_integracion$Ruta_MetaCyc
+)
+
+anotaciones_MetaCyc_integracion$Descripcion <- trimws(
+  anotaciones_MetaCyc_integracion$Descripcion
+)
+
+# Selección de las anotaciones de interés
+
+anotaciones_heatmap_MetaCyc_integracion <- unique(
+  subset(
+    anotaciones_MetaCyc_integracion,
+    Ruta_MetaCyc %in%
+      rutas_seleccionadas_heatmap_MetaCyc_integracion
+  )
+)
+
+# Identificación de rutas sin anotación
+
+rutas_sin_anotacion_MetaCyc_integracion <- setdiff(
+  rutas_seleccionadas_heatmap_MetaCyc_integracion,
+  anotaciones_heatmap_MetaCyc_integracion$Ruta_MetaCyc
+)
+
+print(rutas_sin_anotacion_MetaCyc_integracion)
+
+# Validación de las anotaciones seleccionadas
+
+stopifnot(
+  length(rutas_sin_anotacion_MetaCyc_integracion) == 0,
+  nrow(anotaciones_heatmap_MetaCyc_integracion) ==
+    n_rutas_heatmap_MetaCyc_integracion,
+  !anyDuplicated(
+    anotaciones_heatmap_MetaCyc_integracion$Ruta_MetaCyc
+  ),
+  !anyNA(anotaciones_heatmap_MetaCyc_integracion),
+  all(
+    nzchar(anotaciones_heatmap_MetaCyc_integracion$Descripcion)
+  )
+)
+
+# Visualización de las anotaciones recuperadas
+
+print(
+  anotaciones_heatmap_MetaCyc_integracion,
+  row.names = FALSE
+)
+
+# ------------------------------------------------------------
+# 10.8.3. Preparación de los datos anotados para el heatmap
+# ------------------------------------------------------------
+
+# Selección de las rutas de interés
+
+datos_heatmap_MetaCyc_integracion <- subset(
+  resumen_MetaCyc_integracion,
+  Ruta_MetaCyc %in%
+    rutas_seleccionadas_heatmap_MetaCyc_integracion
+)
+
+# Incorporación de las denominaciones originales
+
+datos_heatmap_MetaCyc_integracion$Descripcion <-
+  anotaciones_heatmap_MetaCyc_integracion$Descripcion[
+    match(
+      datos_heatmap_MetaCyc_integracion$Ruta_MetaCyc,
+      anotaciones_heatmap_MetaCyc_integracion$Ruta_MetaCyc
+    )
+  ]
+
+# Ordenación por abundancia relativa global decreciente
+
+abundancia_global_rutas_heatmap_MetaCyc_integracion <- colMeans(
+  matriz_MetaCyc_integracion[
+    , rutas_seleccionadas_heatmap_MetaCyc_integracion,
+    drop = FALSE
+  ]
+) * 100
+
+orden_rutas_heatmap_MetaCyc_integracion <- names(
+  sort(
+    abundancia_global_rutas_heatmap_MetaCyc_integracion,
+    decreasing = TRUE
+  )
+)
+
+# Preparación de los factores
+
+datos_heatmap_MetaCyc_integracion$Ruta_MetaCyc <- factor(
+  datos_heatmap_MetaCyc_integracion$Ruta_MetaCyc,
+  levels = rev(orden_rutas_heatmap_MetaCyc_integracion)
+)
+
+datos_heatmap_MetaCyc_integracion$Grupo <- factor(
+  paste("Grupo", datos_heatmap_MetaCyc_integracion$Grupo),
+  levels = paste("Grupo", 1:4)
+)
+
+# Selección y ordenación de las columnas
+
+datos_heatmap_MetaCyc_integracion <-
+  datos_heatmap_MetaCyc_integracion[
+    , c(
+      "Ruta_MetaCyc",
+      "Descripcion",
+      "Grupo",
+      "Invernaderos",
+      "Abundancia_media",
+      "Abundancia_global",
+      "Diferencia_pp",
+      "Prevalencia"
+    )
+  ]
+
+rownames(datos_heatmap_MetaCyc_integracion) <- NULL
+
+# Validación de los datos
+
+stopifnot(
+  nrow(datos_heatmap_MetaCyc_integracion) ==
+    4 * n_rutas_heatmap_MetaCyc_integracion,
+
+  !anyNA(datos_heatmap_MetaCyc_integracion),
+
+  all(
+    is.finite(datos_heatmap_MetaCyc_integracion$Diferencia_pp)
+  ),
+
+  all(
+    table(datos_heatmap_MetaCyc_integracion$Grupo) ==
+      n_rutas_heatmap_MetaCyc_integracion
+  ),
+
+  all(
+    table(datos_heatmap_MetaCyc_integracion$Ruta_MetaCyc) == 4
+  ),
+
+  !anyDuplicated(
+    datos_heatmap_MetaCyc_integracion[
+      , c("Ruta_MetaCyc", "Grupo")
+    ]
+  ),
+
+  all(
+    abs(
+      datos_heatmap_MetaCyc_integracion$Diferencia_pp -
+        (
+          datos_heatmap_MetaCyc_integracion$Abundancia_media -
+            datos_heatmap_MetaCyc_integracion$Abundancia_global
+        )
+    ) < 1e-10
+  )
+)
+
+# Validación adicional de las desviaciones ponderadas
+# por el número de invernaderos de cada grupo
+
+validacion_desviaciones_MetaCyc_integracion <- tapply(
+  datos_heatmap_MetaCyc_integracion$Diferencia_pp *
+    datos_heatmap_MetaCyc_integracion$Invernaderos,
+  datos_heatmap_MetaCyc_integracion$Ruta_MetaCyc,
+  sum
+)
+
+stopifnot(
+  all(abs(validacion_desviaciones_MetaCyc_integracion) < 1e-8)
+)
+
+# Determinación del límite simétrico de la escala cromática
+
+limite_heatmap_MetaCyc_integracion <- ceiling(
+  max(
+    abs(datos_heatmap_MetaCyc_integracion$Diferencia_pp)
+  ) * 100
+) / 100
+
+# Presentación de los resultados
+
+print(dim(datos_heatmap_MetaCyc_integracion))
+
+print(table(datos_heatmap_MetaCyc_integracion$Grupo))
+
+print(range(datos_heatmap_MetaCyc_integracion$Diferencia_pp))
+
+print(limite_heatmap_MetaCyc_integracion)
+
+print(
+  head(datos_heatmap_MetaCyc_integracion),
+  row.names = FALSE
+)
+
+# ------------------------------------------------------------
+# 10.8.4. Preparación de las etiquetas biológicas
+# ------------------------------------------------------------
+
+# Correspondencia entre identificadores y denominaciones
+
+etiquetas_rutas_MetaCyc_integracion <- setNames(
+  anotaciones_heatmap_MetaCyc_integracion$Descripcion,
+  anotaciones_heatmap_MetaCyc_integracion$Ruta_MetaCyc
+)
+
+# Corrección de entidades HTML presentes en las anotaciones
+
+entidades_MetaCyc_integracion <- c(
+  "&alpha;" = "\u03B1",
+  "&beta;"  = "\u03B2",
+  "&gamma;" = "\u03B3",
+  "&delta;" = "\u03B4",
+  "&epsilon;" = "\u03B5",
+  "&prime;" = "\u2032",
+  "&ndash;" = "\u2013",
+  "&mdash;" = "\u2014",
+  "&lt;" = "<",
+  "&gt;" = ">",
+  "&amp;" = "&"
+)
+
+for (entidad in names(entidades_MetaCyc_integracion)) {
+  
+  etiquetas_rutas_MetaCyc_integracion <- gsub(
+    entidad,
+    entidades_MetaCyc_integracion[[entidad]],
+    etiquetas_rutas_MetaCyc_integracion,
+    fixed = TRUE
+  )
+  
+}
+
+# Comprobación de posibles entidades HTML sin corregir
+
+etiquetas_pendientes_MetaCyc_integracion <-
+  etiquetas_rutas_MetaCyc_integracion[
+    grepl(
+      "&[[:alnum:]#]+;",
+      etiquetas_rutas_MetaCyc_integracion
+    )
+  ]
+
+print(etiquetas_pendientes_MetaCyc_integracion)
+
+stopifnot(
+  length(etiquetas_pendientes_MetaCyc_integracion) == 0
+)
+
+# Identificación de denominaciones duplicadas
+
+descripciones_duplicadas_MetaCyc_integracion <-
+  duplicated(etiquetas_rutas_MetaCyc_integracion) |
+  duplicated(
+    etiquetas_rutas_MetaCyc_integracion,
+    fromLast = TRUE
+  )
+
+# Incorporación del identificador únicamente cuando
+# dos rutas presentan la misma denominación
+
+etiquetas_rutas_MetaCyc_integracion[
+  descripciones_duplicadas_MetaCyc_integracion
+] <- paste0(
+  etiquetas_rutas_MetaCyc_integracion[
+    descripciones_duplicadas_MetaCyc_integracion
+  ],
+  " (",
+  names(etiquetas_rutas_MetaCyc_integracion)[
+    descripciones_duplicadas_MetaCyc_integracion
+  ],
+  ")"
+)
+
+# División de las denominaciones excesivamente largas
+
+etiquetas_rutas_MetaCyc_integracion <- vapply(
+  etiquetas_rutas_MetaCyc_integracion,
+  function(x) {
+    paste(strwrap(x, width = 65), collapse = "\n")
+  },
+  FUN.VALUE = character(1),
+  USE.NAMES = TRUE
+)
+
+# Etiquetas de los grupos con sus tamaños muestrales
+
+etiquetas_grupos_heatmap_MetaCyc_integracion <- c(
+  "Grupo 1" = "Grupo 1\n(n = 18)",
+  "Grupo 2" = "Grupo 2\n(n = 1)",
+  "Grupo 3" = "Grupo 3\n(n = 5)",
+  "Grupo 4" = "Grupo 4\n(n = 2)"
+)
+
+# Validación de las etiquetas
+
+stopifnot(
+  length(etiquetas_rutas_MetaCyc_integracion) ==
+    n_rutas_heatmap_MetaCyc_integracion,
+  !anyNA(etiquetas_rutas_MetaCyc_integracion),
+  !anyDuplicated(etiquetas_rutas_MetaCyc_integracion),
+  all(
+    levels(datos_heatmap_MetaCyc_integracion$Ruta_MetaCyc) %in%
+      names(etiquetas_rutas_MetaCyc_integracion)
+  )
+)
+
+print(etiquetas_rutas_MetaCyc_integracion)
+
+# ------------------------------------------------------------
+# 10.8.5. Construcción del heatmap funcional MetaCyc
+# ------------------------------------------------------------
+
+grafico_heatmap_MetaCyc_integracion <- ggplot(
+  datos_heatmap_MetaCyc_integracion,
+  aes(
+    x = Grupo,
+    y = Ruta_MetaCyc,
+    fill = Diferencia_pp
+  )
+) +
+  
+  geom_tile(
+    colour = "white",
+    linewidth = 0.4
+  ) +
+  
+  geom_text(
+    aes(
+      label = formatC(
+        Diferencia_pp,
+        format = "f",
+        digits = 3,
+        decimal.mark = ","
+      ),
+      colour = abs(Diferencia_pp) >=
+        0.65 * limite_heatmap_MetaCyc_integracion
+    ),
+    size = 3
+  ) +
+  
+  scale_colour_manual(
+    values = c(
+      "FALSE" = "black",
+      "TRUE" = "white"
+    ),
+    guide = "none"
+  ) +
+  
+  scale_fill_gradient2(
+    low = "#2166AC",
+    mid = "#F7F7F7",
+    high = "#B2182B",
+    midpoint = 0,
+    limits = c(
+      -limite_heatmap_MetaCyc_integracion,
+      limite_heatmap_MetaCyc_integracion
+    ),
+    breaks = seq(
+      -limite_heatmap_MetaCyc_integracion,
+      limite_heatmap_MetaCyc_integracion,
+      length.out = 5
+    ),
+    labels = function(x) {
+      formatC(
+        x,
+        format = "f",
+        digits = 3,
+        decimal.mark = ","
+      )
+    },
+    name = "Diferencia respecto\na la media global (pp)"
+  ) +
+  
+  scale_x_discrete(
+    position = "top",
+    labels = etiquetas_grupos_heatmap_MetaCyc_integracion,
+    expand = expansion(mult = 0)
+  ) +
+  
+  scale_y_discrete(
+    labels = etiquetas_rutas_MetaCyc_integracion,
+    expand = expansion(mult = 0)
+  ) +
+  
+  labs(
+    x = NULL,
+    y = NULL,
+    caption = paste(
+      "Rutas seleccionadas por sus mayores desviaciones",
+      "positivas respecto a la media global.",
+      "\nPerfiles funcionales predichos mediante PICRUSt2."
+    )
+  ) +
+  
+  guides(
+    fill = guide_colourbar(
+      barheight = grid::unit(6, "cm"),
+      barwidth = grid::unit(0.5, "cm")
+    )
+  ) +
+  
+  theme_bw(base_size = 12) +
+  
+  theme(
+    panel.grid = element_blank(),
     
+    axis.ticks = element_blank(),
+    
+    axis.text.x = element_text(
+      colour = "black",
+      size = 11,
+      lineheight = 1
+    ),
+    
+    axis.text.y = element_text(
+      colour = "black",
+      size = 9,
+      lineheight = 0.95
+    ),
+    
+    legend.title = element_text(
+      size = 10
+    ),
+    
+    legend.text = element_text(
+      size = 9
+    ),
+    
+    legend.position = "right",
+    
+    plot.caption = element_text(
+      size = 9,
+      colour = "grey35",
+      hjust = 0
+    ),
+    
+    plot.margin = margin(15, 20, 15, 15)
+  )
+
+
+# ------------------------------------------------------------
+# Visualización del heatmap
+# ------------------------------------------------------------
+
+print(grafico_heatmap_MetaCyc_integracion)
+
+# ------------------------------------------------------------
+# 10.8.6. Exportación del heatmap funcional MetaCyc
+# ------------------------------------------------------------
+
+
+# Comprobación de la disponibilidad de Cairo
+
+stopifnot(
+  capabilities("cairo")
+)
+
+
+# Exportación en formato PDF vectorial
+
+ggsave(
+  
+  filename = file.path(
+    "results",
+    "figures",
+    "heatmap_MetaCyc_integracion_multivariante.pdf"
+  ),
+  
+  plot = grafico_heatmap_MetaCyc_integracion,
+  
+  width = 14,
+  
+  height = 12,
+  
+  units = "in",
+  
+  device = grDevices::cairo_pdf,
+  
+  bg = "white"
+  
+)
+
+
+# Exportación en formato PNG de alta resolución
+
+ggsave(
+  
+  filename = file.path(
+    "results",
+    "figures",
+    "heatmap_MetaCyc_integracion_multivariante.png"
+  ),
+  
+  plot = grafico_heatmap_MetaCyc_integracion,
+  
+  width = 14,
+  
+  height = 12,
+  
+  units = "in",
+  
+  dpi = 600,
+  
+  bg = "white"
+  
+)
+
+
+# ------------------------------------------------------------
+# Validación de los archivos exportados
+# ------------------------------------------------------------
+
+archivos_MetaCyc_integracion <- file.path(
+  
+  "results",
+  
+  "figures",
+  
+  c(
+    
+    "heatmap_MetaCyc_integracion_multivariante.pdf",
+    
+    "heatmap_MetaCyc_integracion_multivariante.png"
+    
+  )
+  
+)
+
+
+validacion_exportacion_MetaCyc_integracion <- data.frame(
+  
+  Archivo = basename(archivos_MetaCyc_integracion),
+  
+  Existe = file.exists(archivos_MetaCyc_integracion),
+  
+  Tamano_KB = round(
+    
+    file.info(archivos_MetaCyc_integracion)$size / 1024,
+    
+    2
+    
+  )
+  
+)
+
+
+# Validación de la existencia y tamaño de los archivos
+
+stopifnot(
+  
+  all(validacion_exportacion_MetaCyc_integracion$Existe),
+  
+  all(validacion_exportacion_MetaCyc_integracion$Tamano_KB > 0)
+  
+)
+
+
+print(
+  
+  validacion_exportacion_MetaCyc_integracion,
+  
+  row.names = FALSE
+  
+)
+
+# ============================================================
+# 10.9. Representación de los gremios funcionales fúngicos
+# ============================================================
+
+
+# ------------------------------------------------------------
+# 10.9.1. Preparación de los datos
+# ------------------------------------------------------------
+
+datos_grafico_gremios_integracion <- subset(
+  datos_composicion_microbiologica_integracion,
+  Bloque == "Gremios"
+)
+
+
+# Ordenación de las categorías por abundancia global
+
+abundancia_global_gremios_integracion <- colMeans(
+  matriz_gremios_integracion
+) * 100
+
+
+orden_categorias_gremios_integracion <- names(
+  sort(
+    abundancia_global_gremios_integracion,
+    decreasing = TRUE
+  )
+)
+
+
+# Selección de las categorías representadas
+
+orden_categorias_gremios_integracion <-
+  orden_categorias_gremios_integracion[
+    orden_categorias_gremios_integracion %in%
+      datos_grafico_gremios_integracion$Categoria
+  ]
+
+
+# Incorporación de la categoría Otros al final
+
+orden_categorias_gremios_integracion <- c(
+  orden_categorias_gremios_integracion,
+  "Otros"
+)
+
+
+# ------------------------------------------------------------
+# Preparación de los factores
+# ------------------------------------------------------------
+
+datos_grafico_gremios_integracion$Categoria <- factor(
+  datos_grafico_gremios_integracion$Categoria,
+  levels = orden_categorias_gremios_integracion
+)
+
+
+datos_grafico_gremios_integracion$Grupo <- factor(
+  datos_grafico_gremios_integracion$Grupo,
+  levels = paste("Grupo", 1:4)
+)
+
+
+# Etiquetas de los grupos
+
+etiquetas_grupos_grafico_gremios_integracion <- c(
+  "Grupo 1" = "Grupo 1 (n = 18)",
+  "Grupo 2" = "Grupo 2 (n = 1)",
+  "Grupo 3" = "Grupo 3 (n = 5)",
+  "Grupo 4" = "Grupo 4 (n = 2)"
+)
+
+
+# ------------------------------------------------------------
+# Validación de los datos
+# ------------------------------------------------------------
+
+validacion_grafico_gremios_integracion <- aggregate(
+  Abundancia_media ~ Grupo,
+  data = datos_grafico_gremios_integracion,
+  FUN = sum
+)
+
+
+stopifnot(
+  
+  nrow(datos_grafico_gremios_integracion) == 44,
+  
+  length(orden_categorias_gremios_integracion) == 11,
+  
+  !anyNA(datos_grafico_gremios_integracion),
+  
+  all(
+    is.finite(
+      datos_grafico_gremios_integracion$Abundancia_media
+    )
+  ),
+  
+  all(
+    datos_grafico_gremios_integracion$Abundancia_media >= 0
+  ),
+  
+  all(
+    table(datos_grafico_gremios_integracion$Grupo) == 11
   ),
   
   !anyDuplicated(
-    rutas_seleccionadas_heatmap_MetaCyc_integracion
+    datos_grafico_gremios_integracion[
+      , c("Grupo", "Categoria")
+    ]
+  ),
+  
+  all(
+    abs(
+      validacion_grafico_gremios_integracion$Abundancia_media -
+        100
+    ) < 1e-6
   )
   
 )
@@ -7783,33 +8497,1890 @@ stopifnot(
 # Presentación de los resultados
 # ------------------------------------------------------------
 
-
-# Número de rutas seleccionadas
+# Dimensiones de la tabla
 
 print(
-  n_rutas_heatmap_MetaCyc_integracion
+  dim(datos_grafico_gremios_integracion)
 )
 
 
-# Identificadores de las rutas seleccionadas
+# Categorías seleccionadas y orden de representación
 
 print(
-  rutas_seleccionadas_heatmap_MetaCyc_integracion
+  orden_categorias_gremios_integracion
 )
 
 
-# Número de grupos en los que cada ruta ha sido seleccionada
+# Abundancias globales de los diez gremios seleccionados
+
+print(
+  abundancia_global_gremios_integracion[
+    head(orden_categorias_gremios_integracion, 10)
+  ]
+)
+
+
+# Validación de la suma de abundancias por grupo
+
+print(
+  validacion_grafico_gremios_integracion,
+  row.names = FALSE
+)
+
+
+# Abundancia de la categoría Otros
+
+print(
+  subset(
+    datos_grafico_gremios_integracion,
+    Categoria == "Otros"
+  ),
+  row.names = FALSE
+)
+
+# ------------------------------------------------------------
+# 10.9.2. Construcción del gráfico de gremios fúngicos
+# ------------------------------------------------------------
+
+
+# Definición de la paleta cromática
+
+colores_gremios_integracion <- c(
+  "Wood Saprotroph" = "#0072B2",
+  
+  "Undefined Saprotroph" = "#56B4E9",
+  
+  "Animal Pathogen-Undefined Saprotroph" = "#CC79A7",
+  
+  "Animal Pathogen" = "#D55E00",
+  
+  "Animal Pathogen-Animal Symbiotroph-Endophyte-Plant Pathogen-Undefined Saprotroph" =
+    "#882255",
+  
+  "Plant Pathogen" = "#E69F00",
+  
+  "Animal Parasite-Undefined Saprotroph" = "#332288",
+  
+  "Algal Parasite-Plant Pathogen" = "#009E73",
+  
+  "Endophyte-Plant Saprotroph-Undefined Saprotroph" =
+    "#88CCEE",
+  
+  "Dung Saprotroph-Undefined Saprotroph" = "#999933",
+  
+  "Otros" = "#E6E6E6"
+)
+
+
+# Validación de la correspondencia entre categorías y colores
+
+stopifnot(
+  length(colores_gremios_integracion) == 11,
+  
+  setequal(
+    names(colores_gremios_integracion),
+    orden_categorias_gremios_integracion
+  ),
+  
+  !anyDuplicated(
+    names(colores_gremios_integracion)
+  )
+)
+
+
+# ------------------------------------------------------------
+# Preparación de las etiquetas de la leyenda
+# ------------------------------------------------------------
+
+etiquetas_categorias_gremios_integracion <- setNames(
+  
+  vapply(
+    
+    orden_categorias_gremios_integracion,
+    
+    function(x) {
+      
+      paste(
+        strwrap(
+          gsub("-", "- ", x, fixed = TRUE),
+          width = 45
+        ),
+        collapse = "\n"
+      )
+      
+    },
+    
+    FUN.VALUE = character(1)
+    
+  ),
+  
+  orden_categorias_gremios_integracion
+  
+)
+
+
+# ------------------------------------------------------------
+# Construcción del gráfico
+# ------------------------------------------------------------
+
+grafico_gremios_integracion <- ggplot(
+  
+  datos_grafico_gremios_integracion,
+  
+  aes(
+    x = Grupo,
+    y = Abundancia_media,
+    fill = Categoria
+  )
+  
+) +
+  
+  geom_col(
+    
+    width = 0.72,
+    
+    colour = "white",
+    
+    linewidth = 0.2,
+    
+    position = position_stack(reverse = TRUE)
+    
+  ) +
+  
+  coord_flip() +
+  
+  scale_x_discrete(
+    
+    limits = rev(paste("Grupo", 1:4)),
+    
+    labels = etiquetas_grupos_grafico_gremios_integracion
+    
+  ) +
+  
+  scale_y_continuous(
+    
+    breaks = seq(0, 100, 25),
+    
+    labels = function(x) paste0(x, "%"),
+    
+    expand = expansion(mult = c(0, 0))
+    
+  ) +
+  
+  scale_fill_manual(
+    
+    values = colores_gremios_integracion,
+    
+    breaks = orden_categorias_gremios_integracion,
+    
+    labels = etiquetas_categorias_gremios_integracion,
+    
+    drop = FALSE
+    
+  ) +
+  
+  labs(
+    
+    x = NULL,
+    
+    y = "Abundancia relativa media (%)",
+    
+    fill = NULL,
+    
+    caption = paste0(
+      
+      "Diez categorías de gremios globalmente más abundantes. ",
+      
+      "Las restantes se agrupan en «Otros».\n",
+      
+      "Composición relativa de las categorías incluidas ",
+      
+      "en la matriz normalizada de FUNGuild."
+      
+    )
+    
+  ) +
+  
+  guides(
+    
+    fill = guide_legend(
+      
+      ncol = 2,
+      
+      byrow = TRUE
+      
+    )
+    
+  ) +
+  
+  theme_bw(base_size = 12) +
+  
+  theme(
+    
+    panel.grid.major.y = element_blank(),
+    
+    panel.grid.minor = element_blank(),
+    
+    panel.grid.major.x = element_line(
+      
+      colour = "grey90",
+      
+      linewidth = 0.3
+      
+    ),
+    
+    axis.text = element_text(
+      
+      colour = "black",
+      
+      size = 11
+      
+    ),
+    
+    axis.title.x = element_text(
+      
+      size = 12
+      
+    ),
+    
+    legend.position = "bottom",
+    
+    legend.text = element_text(
+      
+      size = 9,
+      
+      lineheight = 1
+      
+    ),
+    
+    legend.key.height = grid::unit(0.55, "cm"),
+    
+    legend.key.width = grid::unit(0.55, "cm"),
+    
+    legend.spacing.x = grid::unit(0.3, "cm"),
+    
+    legend.spacing.y = grid::unit(0.2, "cm"),
+    
+    plot.caption = element_text(
+      
+      size = 9,
+      
+      colour = "grey35",
+      
+      hjust = 0
+      
+    ),
+    
+    plot.margin = margin(15, 15, 10, 15)
+    
+  )
+
+
+# ------------------------------------------------------------
+# Visualización del gráfico
+# ------------------------------------------------------------
+
+print(grafico_gremios_integracion)
+
+# ------------------------------------------------------------
+# 10.9.3. Exportación del gráfico de gremios fúngicos
+# ------------------------------------------------------------
+
+
+# Exportación en formato PDF vectorial
+
+ggsave(
+  
+  filename = file.path(
+    "results",
+    "figures",
+    "composicion_gremios_integracion_multivariante.pdf"
+  ),
+  
+  plot = grafico_gremios_integracion,
+  
+  width = 12,
+  
+  height = 7,
+  
+  units = "in",
+  
+  device = grDevices::cairo_pdf,
+  
+  bg = "white"
+  
+)
+
+
+# Exportación en formato PNG de alta resolución
+
+ggsave(
+  
+  filename = file.path(
+    "results",
+    "figures",
+    "composicion_gremios_integracion_multivariante.png"
+  ),
+  
+  plot = grafico_gremios_integracion,
+  
+  width = 12,
+  
+  height = 7,
+  
+  units = "in",
+  
+  dpi = 600,
+  
+  bg = "white"
+  
+)
+
+
+# ------------------------------------------------------------
+# Validación de los archivos exportados
+# ------------------------------------------------------------
+
+archivos_gremios_integracion <- file.path(
+  
+  "results",
+  
+  "figures",
+  
+  c(
+    
+    "composicion_gremios_integracion_multivariante.pdf",
+    
+    "composicion_gremios_integracion_multivariante.png"
+    
+  )
+  
+)
+
+
+validacion_exportacion_gremios_integracion <- data.frame(
+  
+  Archivo = basename(archivos_gremios_integracion),
+  
+  Existe = file.exists(archivos_gremios_integracion),
+  
+  Tamano_KB = round(
+    
+    file.info(archivos_gremios_integracion)$size / 1024,
+    
+    2
+    
+  )
+  
+)
+
+
+# Validación de la existencia y tamaño de los archivos
+
+stopifnot(
+  
+  all(validacion_exportacion_gremios_integracion$Existe),
+  
+  all(validacion_exportacion_gremios_integracion$Tamano_KB > 0)
+  
+)
+
 
 print(
   
-  sort(
+  validacion_exportacion_gremios_integracion,
+  
+  row.names = FALSE
+  
+)
+
+# ============================================================
+# 11. Exportación de resultados de la integración multivariante
+# ============================================================
+
+
+# ------------------------------------------------------------
+# 11.1. Preparación del directorio de resultados
+# ------------------------------------------------------------
+
+directorio_resultados_integracion <- file.path(
+  "results",
+  "integracion_multivariante"
+)
+
+
+# Creación del directorio
+
+dir.create(
+  directorio_resultados_integracion,
+  recursive = TRUE,
+  showWarnings = FALSE
+)
+
+
+# Validación de la existencia del directorio
+
+stopifnot(
+  dir.exists(directorio_resultados_integracion)
+)
+
+
+# Comprobación de los permisos de escritura
+
+stopifnot(
+  file.access(
+    directorio_resultados_integracion,
+    mode = 2
+  ) == 0
+)
+
+
+# ------------------------------------------------------------
+# Presentación de los resultados
+# ------------------------------------------------------------
+
+validacion_directorio_integracion <- data.frame(
+  
+  Directorio = directorio_resultados_integracion,
+  
+  Existe = dir.exists(
+    directorio_resultados_integracion
+  ),
+  
+  Permiso_escritura = file.access(
+    directorio_resultados_integracion,
+    mode = 2
+  ) == 0
+  
+)
+
+
+print(
+  validacion_directorio_integracion,
+  row.names = FALSE
+)
+
+# ------------------------------------------------------------
+# 11.2. Exportación de los resultados principales
+# ------------------------------------------------------------
+
+
+# ------------------------------------------------------------
+# 11.2.1. Preparación de las tablas principales
+# ------------------------------------------------------------
+
+
+# Tabla de ponderación de los bloques
+
+tabla_pesos_integracion <- data.frame(
+  Bloque = names(pesos_integracion),
+  Peso = as.numeric(pesos_integracion),
+  Porcentaje = as.numeric(pesos_integracion) * 100
+)
+
+
+# Preparación de la matriz global de distancias
+
+matriz_distancia_global_integracion <- as.matrix(
+  distancia_global_integracion
+)
+
+
+tabla_distancia_global_integracion <- data.frame(
+  ID_invernadero = rownames(
+    matriz_distancia_global_integracion
+  ),
+  matriz_distancia_global_integracion,
+  row.names = NULL,
+  check.names = FALSE
+)
+
+
+# Resumen general del agrupamiento jerárquico
+
+tabla_resumen_agrupamiento_integracion <- data.frame(
+  Invernaderos = length(ids_integracion),
+  Propietarios = length(
+    unique(caracterizacion_grupos_integracion$Owner_id)
+  ),
+  Bloques = length(nombres_bloques),
+  Metodo_agrupamiento = cluster_integracion$method,
+  Correlacion_cofenetica = correlacion_cofenetica_integracion,
+  Numero_grupos = k_integracion,
+  Silueta_media = mean(
+    caracterizacion_grupos_integracion$Silueta
+  ),
+  Siluetas_negativas = sum(
+    caracterizacion_grupos_integracion$Silueta < 0
+  )
+)
+
+
+# ------------------------------------------------------------
+# Validación de las tablas preparadas
+# ------------------------------------------------------------
+
+stopifnot(
+  
+  nrow(tabla_pesos_integracion) == 6,
+  
+  abs(sum(tabla_pesos_integracion$Peso) - 1) < 1e-10,
+  
+  nrow(tabla_distancia_global_integracion) == 26,
+  
+  ncol(tabla_distancia_global_integracion) == 27,
+  
+  identical(
+    tabla_distancia_global_integracion$ID_invernadero,
+    ids_integracion
+  ),
+  
+  identical(
+    colnames(matriz_distancia_global_integracion),
+    ids_integracion
+  ),
+  
+  isSymmetric(matriz_distancia_global_integracion),
+  
+  all(diag(matriz_distancia_global_integracion) == 0),
+  
+  all(is.finite(matriz_distancia_global_integracion)),
+  
+  all(matriz_distancia_global_integracion >= 0),
+  
+  !anyNA(tabla_resumen_agrupamiento_integracion)
+  
+)
+
+
+# ------------------------------------------------------------
+# Presentación de los resultados
+# ------------------------------------------------------------
+
+
+# Ponderación de los bloques
+
+print(
+  tabla_pesos_integracion,
+  row.names = FALSE
+)
+
+
+# Dimensiones de la tabla de distancias globales
+
+print(
+  dim(tabla_distancia_global_integracion)
+)
+
+
+# Resumen general del agrupamiento
+
+print(
+  tabla_resumen_agrupamiento_integracion,
+  row.names = FALSE
+)
+
+# ------------------------------------------------------------
+# 11.2.2. Exportación de las tablas principales
+# ------------------------------------------------------------
+
+
+# ------------------------------------------------------------
+# Definición de una función general de exportación
+# ------------------------------------------------------------
+
+exportar_tablas_integracion <- function(tablas, directorio) {
+  
+  stopifnot(
+    is.list(tablas),
+    length(tablas) > 0,
+    !is.null(names(tablas)),
+    all(nzchar(names(tablas))),
+    !anyDuplicated(names(tablas)),
+    dir.exists(directorio)
+  )
+  
+  archivos <- file.path(
+    directorio,
+    paste0(names(tablas), ".csv")
+  )
+  
+  for (i in seq_along(tablas)) {
     
-    table(
-      rutas_caracteristicas_MetaCyc_integracion$Ruta_MetaCyc
+    stopifnot(
+      is.data.frame(tablas[[i]])
+    )
+    
+    write.csv(
+      tablas[[i]],
+      file = archivos[i],
+      row.names = FALSE,
+      fileEncoding = "UTF-8",
+      na = ""
+    )
+    
+  }
+  
+  # Validación de los archivos exportados
+  
+  validacion <- data.frame(
+    Archivo = basename(archivos),
+    
+    Filas = vapply(
+      tablas,
+      nrow,
+      integer(1)
     ),
     
-    decreasing = TRUE
+    Columnas = vapply(
+      tablas,
+      ncol,
+      integer(1)
+    ),
+    
+    Existe = file.exists(archivos),
+    
+    Tamano_KB = round(
+      file.info(archivos)$size / 1024,
+      2
+    ),
+    
+    row.names = NULL
+  )
+  
+  stopifnot(
+    all(validacion$Existe),
+    all(file.info(archivos)$size > 0)
+  )
+  
+  # Comprobación mediante reimportación de los CSV
+  
+  validacion$Dimensiones_correctas <- vapply(
+    
+    seq_along(archivos),
+    
+    function(i) {
+      
+      tabla_reimportada <- read.csv(
+        archivos[i],
+        fileEncoding = "UTF-8",
+        check.names = FALSE
+      )
+      
+      identical(
+        dim(tabla_reimportada),
+        dim(tablas[[i]])
+      ) &&
+        
+        identical(
+          names(tabla_reimportada),
+          names(tablas[[i]])
+        )
+      
+    },
+    
+    logical(1)
     
   )
+  
+  stopifnot(
+    all(validacion$Dimensiones_correctas)
+  )
+  
+  return(validacion)
+  
+}
+
+
+# ------------------------------------------------------------
+# Organización de las tablas principales
+# ------------------------------------------------------------
+
+tablas_principales_integracion <- list(
+  
+  resumen_distancias =
+    resumen_distancias_integracion,
+  
+  normalizacion_distancias =
+    resumen_normalizacion_integracion,
+  
+  pesos_bloques =
+    tabla_pesos_integracion,
+  
+  distancia_global =
+    tabla_distancia_global_integracion,
+  
+  coordenadas_pcoa =
+    coordenadas_pcoa_integracion,
+  
+  resumen_pcoa =
+    resumen_pcoa_integracion,
+  
+  siluetas_medias =
+    siluetas_integracion,
+  
+  asignacion_grupos =
+    caracterizacion_grupos_integracion,
+  
+  resumen_grupos =
+    resumen_grupos_integracion,
+  
+  resumen_agrupamiento =
+    tabla_resumen_agrupamiento_integracion
+  
+)
+
+
+# Validación del número de tablas
+
+stopifnot(
+  length(tablas_principales_integracion) == 10
+)
+
+
+# ------------------------------------------------------------
+# Exportación de las tablas principales
+# ------------------------------------------------------------
+
+validacion_exportacion_principal_integracion <-
+  exportar_tablas_integracion(
+    
+    tablas = tablas_principales_integracion,
+    
+    directorio = directorio_resultados_integracion
+    
+  )
+
+
+# ------------------------------------------------------------
+# Presentación de los resultados
+# ------------------------------------------------------------
+
+print(
+  
+  validacion_exportacion_principal_integracion,
+  
+  row.names = FALSE
+  
+)
+
+# ============================================================
+# 11.3. Exportación de los análisis de sensibilidad
+# ============================================================
+
+
+# ------------------------------------------------------------
+# 11.3.1. Preparación de las asignaciones individuales
+# ------------------------------------------------------------
+
+# Identificadores de los invernaderos sin AM
+
+ids_sensibilidad_AM_integracion <- setdiff(
+  ids_integracion,
+  "AM__AM1"
+)
+
+
+# Validación de los identificadores
+
+stopifnot(
+  length(ids_sensibilidad_AM_integracion) == 25,
+  
+  !anyDuplicated(ids_sensibilidad_AM_integracion),
+  
+  setequal(
+    names(grupos_integracion_sin_AM),
+    ids_sensibilidad_AM_integracion
+  ),
+  
+  setequal(
+    names(grupos_recalculados_sin_AM),
+    ids_sensibilidad_AM_integracion
+  )
+)
+
+
+# Escenario A: exclusión de AM manteniendo las distancias
+
+tabla_grupos_sin_AM_integracion <- data.frame(
+  
+  ID_invernadero = ids_sensibilidad_AM_integracion,
+  
+  Grupo_original = as.integer(
+    grupos_integracion[ids_sensibilidad_AM_integracion]
+  ),
+  
+  Grupo_sin_AM = as.integer(
+    grupos_integracion_sin_AM[ids_sensibilidad_AM_integracion]
+  ),
+  
+  row.names = NULL
+  
+)
+
+
+# Escenario B: exclusión de AM recalculando las distancias
+
+tabla_grupos_recalculados_sin_AM_integracion <- data.frame(
+  
+  ID_invernadero = ids_sensibilidad_AM_integracion,
+  
+  Grupo_original = as.integer(
+    grupos_integracion[ids_sensibilidad_AM_integracion]
+  ),
+  
+  Grupo_sin_AM_recalculado = as.integer(
+    grupos_recalculados_sin_AM[
+      ids_sensibilidad_AM_integracion
+    ]
+  ),
+  
+  row.names = NULL
+  
+)
+
+
+# ------------------------------------------------------------
+# Validación de las asignaciones individuales
+# ------------------------------------------------------------
+
+stopifnot(
+  
+  nrow(tabla_grupos_sin_AM_integracion) == 25,
+  
+  nrow(tabla_grupos_recalculados_sin_AM_integracion) == 25,
+  
+  !anyNA(tabla_grupos_sin_AM_integracion),
+  
+  !anyNA(tabla_grupos_recalculados_sin_AM_integracion),
+  
+  identical(
+    tabla_grupos_sin_AM_integracion$ID_invernadero,
+    tabla_grupos_recalculados_sin_AM_integracion$ID_invernadero
+  ),
+  
+  identical(
+    tabla_grupos_sin_AM_integracion$Grupo_original,
+    tabla_grupos_recalculados_sin_AM_integracion$Grupo_original
+  )
+  
+)
+
+
+# ------------------------------------------------------------
+# 11.3.2. Preparación de las tablas de contingencia
+# ------------------------------------------------------------
+
+# Comparación entre agrupamiento original y escenario A
+
+tabla_contingencia_sin_AM_integracion <- as.data.frame(
+  
+  table(
+    
+    Grupo_original =
+      tabla_grupos_sin_AM_integracion$Grupo_original,
+    
+    Grupo_sin_AM =
+      tabla_grupos_sin_AM_integracion$Grupo_sin_AM
+    
+  )
+  
+)
+
+
+# Comparación entre agrupamiento original y escenario B
+
+tabla_contingencia_recalculada_sin_AM_integracion <-
+  as.data.frame(
+    
+    table(
+      
+      Grupo_original =
+        tabla_grupos_recalculados_sin_AM_integracion$Grupo_original,
+      
+      Grupo_sin_AM_recalculado =
+        tabla_grupos_recalculados_sin_AM_integracion$
+        Grupo_sin_AM_recalculado
+      
+    )
+    
+  )
+
+
+# Renombrado de las columnas de frecuencias
+
+names(tabla_contingencia_sin_AM_integracion)[3] <-
+  "Invernaderos"
+
+names(tabla_contingencia_recalculada_sin_AM_integracion)[3] <-
+  "Invernaderos"
+
+
+# Validación de las frecuencias
+
+stopifnot(
+  
+  sum(
+    tabla_contingencia_sin_AM_integracion$Invernaderos
+  ) == 25,
+  
+  sum(
+    tabla_contingencia_recalculada_sin_AM_integracion$Invernaderos
+  ) == 25
+  
+)
+
+
+# ------------------------------------------------------------
+# 11.3.3. Organización de las tablas de sensibilidad
+# ------------------------------------------------------------
+
+tablas_sensibilidad_integracion <- list(
+  
+  sensibilidad_exclusion_bloques =
+    sensibilidad_bloques_integracion,
+  
+  sensibilidad_AM_resumen =
+    resumen_sensibilidad_AM_final,
+  
+  sensibilidad_AM_subconjunto_siluetas =
+    siluetas_integracion_sin_AM,
+  
+  sensibilidad_AM_recalculado_siluetas =
+    siluetas_recalculadas_sin_AM,
+  
+  sensibilidad_AM_subconjunto_grupos =
+    tabla_grupos_sin_AM_integracion,
+  
+  sensibilidad_AM_recalculado_grupos =
+    tabla_grupos_recalculados_sin_AM_integracion,
+  
+  sensibilidad_AM_subconjunto_contingencia =
+    tabla_contingencia_sin_AM_integracion,
+  
+  sensibilidad_AM_recalculado_contingencia =
+    tabla_contingencia_recalculada_sin_AM_integracion
+  
+)
+
+
+# ------------------------------------------------------------
+# Validación previa a la exportación
+# ------------------------------------------------------------
+
+stopifnot(
+  
+  length(tablas_sensibilidad_integracion) == 8,
+  
+  nrow(sensibilidad_bloques_integracion) == 6,
+  
+  nrow(resumen_sensibilidad_AM_final) == 3,
+  
+  nrow(siluetas_integracion_sin_AM) == 5,
+  
+  nrow(siluetas_recalculadas_sin_AM) == 5,
+  
+  nrow(tabla_grupos_sin_AM_integracion) == 25,
+  
+  nrow(tabla_grupos_recalculados_sin_AM_integracion) == 25,
+  
+  all(
+    vapply(
+      tablas_sensibilidad_integracion,
+      is.data.frame,
+      logical(1)
+    )
+  )
+  
+)
+
+
+# ------------------------------------------------------------
+# 11.3.4. Exportación de las tablas de sensibilidad
+# ------------------------------------------------------------
+
+validacion_exportacion_sensibilidad_integracion <-
+  exportar_tablas_integracion(
+    
+    tablas = tablas_sensibilidad_integracion,
+    
+    directorio = directorio_resultados_integracion
+    
+  )
+
+
+# ------------------------------------------------------------
+# Presentación de los resultados
+# ------------------------------------------------------------
+
+print(
+  
+  validacion_exportacion_sensibilidad_integracion,
+  
+  row.names = FALSE
+  
+)
+
+# ============================================================
+# 11.4. Exportación de la caracterización de los grupos
+# ============================================================
+
+
+# ------------------------------------------------------------
+# 11.4.1. Representatividad y manejo agrícola
+# ------------------------------------------------------------
+
+
+# Conversión de la tabla de distribución de propietarios
+# a un data.frame con identificadores explícitos
+
+tabla_propietarios_grupos_integracion <- as.data.frame(
+  distribucion_propietarios_integracion,
+  stringsAsFactors = FALSE
+)
+
+
+names(tabla_propietarios_grupos_integracion) <- c(
+  "Owner_id",
+  "Grupo",
+  "Invernaderos"
+)
+
+
+# Número de grupos en los que aparece cada propietario
+
+tabla_grupos_por_propietario_integracion <- data.frame(
+  Owner_id = names(grupos_por_propietario_integracion),
+  
+  Numero_grupos = as.integer(
+    grupos_por_propietario_integracion
+  ),
+  
+  row.names = NULL
+)
+
+
+# ------------------------------------------------------------
+# Organización de las tablas
+# ------------------------------------------------------------
+
+tablas_caracterizacion_manejo_integracion <- list(
+  
+  representatividad_grupos =
+    representatividad_grupos_integracion,
+  
+  distribucion_propietarios_grupos =
+    tabla_propietarios_grupos_integracion,
+  
+  grupos_por_propietario =
+    tabla_grupos_por_propietario_integracion,
+  
+  manejo_frecuencias_grupos =
+    frecuencias_manejo_integracion,
+  
+  manejo_categorias_predominantes =
+    manejo_predominante_integracion,
+  
+  manejo_registros_revision_fertilizacion =
+    registros_revision_fertilizacion
+  
+)
+
+
+# ------------------------------------------------------------
+# Validación previa a la exportación
+# ------------------------------------------------------------
+
+stopifnot(
+  
+  length(tablas_caracterizacion_manejo_integracion) == 6,
+  
+  nrow(representatividad_grupos_integracion) == 4,
+  
+  sum(
+    representatividad_grupos_integracion$Invernaderos
+  ) == 26,
+  
+  nrow(tabla_propietarios_grupos_integracion) == 72,
+  
+  sum(
+    tabla_propietarios_grupos_integracion$Invernaderos
+  ) == 26,
+  
+  nrow(tabla_grupos_por_propietario_integracion) == 18,
+  
+  all(
+    tabla_grupos_por_propietario_integracion$Numero_grupos == 1
+  ),
+  
+  nrow(frecuencias_manejo_integracion) == 96,
+  
+  nrow(registros_revision_fertilizacion) == 1,
+  
+  all(
+    abs(
+      validacion_manejo_integracion$Porcentaje - 100
+    ) < 1e-6
+  ),
+  
+  all(
+    vapply(
+      tablas_caracterizacion_manejo_integracion,
+      is.data.frame,
+      logical(1)
+    )
+  )
+  
+)
+
+
+# ------------------------------------------------------------
+# Exportación de las tablas
+# ------------------------------------------------------------
+
+validacion_exportacion_manejo_integracion <-
+  exportar_tablas_integracion(
+    
+    tablas = tablas_caracterizacion_manejo_integracion,
+    
+    directorio = directorio_resultados_integracion
+    
+  )
+
+
+# ------------------------------------------------------------
+# Presentación de los resultados
+# ------------------------------------------------------------
+
+print(
+  
+  validacion_exportacion_manejo_integracion,
+  
+  row.names = FALSE
+  
+)
+
+# ------------------------------------------------------------
+# 11.4.2. Caracterización fisicoquímica del suelo
+# ------------------------------------------------------------
+
+
+# ------------------------------------------------------------
+# Preparación de los perfiles edáficos estandarizados
+# ------------------------------------------------------------
+
+tabla_perfil_suelo_grupos_integracion <- data.frame(
+  
+  Grupo = rownames(
+    perfil_suelo_grupos_integracion
+  ),
+  
+  as.data.frame(
+    perfil_suelo_grupos_integracion
+  ),
+  
+  row.names = NULL,
+  
+  check.names = FALSE
+  
+)
+
+
+# ------------------------------------------------------------
+# Organización de las tablas edáficas
+# ------------------------------------------------------------
+
+tablas_caracterizacion_suelo_integracion <- list(
+  
+  suelo_estadisticos_grupos =
+    resumen_suelo_grupos_integracion,
+  
+  suelo_perfiles_estandarizados =
+    tabla_perfil_suelo_grupos_integracion,
+  
+  suelo_diagnostico_valores_extremos =
+    diagnostico_extremos_suelo_integracion,
+  
+  suelo_valores_extremos =
+    extremos_suelo_integracion
+  
+)
+
+
+# ------------------------------------------------------------
+# Validación previa a la exportación
+# ------------------------------------------------------------
+
+stopifnot(
+  
+  length(tablas_caracterizacion_suelo_integracion) == 4,
+  
+  # Estadísticos descriptivos: 17 variables x 4 grupos
+  
+  nrow(resumen_suelo_grupos_integracion) == 68,
+  
+  length(
+    unique(resumen_suelo_grupos_integracion$Variable)
+  ) == 17,
+  
+  # Perfiles estandarizados
+  
+  nrow(tabla_perfil_suelo_grupos_integracion) == 4,
+  
+  ncol(tabla_perfil_suelo_grupos_integracion) == 18,
+  
+  identical(
+    tabla_perfil_suelo_grupos_integracion$Grupo,
+    rownames(perfil_suelo_grupos_integracion)
+  ),
+  
+  identical(
+    names(tabla_perfil_suelo_grupos_integracion)[-1],
+    colnames(perfil_suelo_grupos_integracion)
+  ),
+  
+  all(
+    is.finite(
+      as.matrix(perfil_suelo_grupos_integracion)
+    )
+  ),
+  
+  # Diagnóstico de valores extremos
+  
+  nrow(diagnostico_extremos_suelo_integracion) == 442,
+  
+  nrow(extremos_suelo_integracion) == 11,
+  
+  # Comprobación del formato de las tablas
+  
+  all(
+    vapply(
+      tablas_caracterizacion_suelo_integracion,
+      is.data.frame,
+      logical(1)
+    )
+  )
+  
+)
+
+
+# ------------------------------------------------------------
+# Exportación de las tablas edáficas
+# ------------------------------------------------------------
+
+validacion_exportacion_suelo_integracion <-
+  exportar_tablas_integracion(
+    
+    tablas = tablas_caracterizacion_suelo_integracion,
+    
+    directorio = directorio_resultados_integracion
+    
+  )
+
+
+# ------------------------------------------------------------
+# Presentación de los resultados
+# ------------------------------------------------------------
+
+print(
+  
+  validacion_exportacion_suelo_integracion,
+  
+  row.names = FALSE
+  
+)
+
+# ------------------------------------------------------------
+# 11.4.3. Caracterización taxonómica 16S e ITS
+# ------------------------------------------------------------
+
+
+# ------------------------------------------------------------
+# Organización de las tablas taxonómicas
+# ------------------------------------------------------------
+
+tablas_caracterizacion_taxonomica_integracion <- list(
+  
+  taxonomia_16S_resumen_completo =
+    resumen_familias_16S_integracion,
+  
+  taxonomia_16S_familias_dominantes =
+    familias_dominantes_16S_integracion,
+  
+  taxonomia_16S_familias_desviacion_positiva =
+    familias_caracteristicas_16S_integracion,
+  
+  taxonomia_16S_resolucion_invernaderos =
+    resolucion_taxonomica_16S_integracion,
+  
+  taxonomia_16S_resolucion_grupos =
+    resumen_resolucion_16S_integracion,
+  
+  taxonomia_ITS_resumen_completo =
+    resumen_familias_ITS_integracion,
+  
+  taxonomia_ITS_familias_dominantes =
+    familias_dominantes_ITS_integracion,
+  
+  taxonomia_ITS_familias_desviacion_positiva =
+    familias_caracteristicas_ITS_integracion,
+  
+  taxonomia_ITS_resolucion_invernaderos =
+    resolucion_taxonomica_ITS_integracion,
+  
+  taxonomia_ITS_resolucion_grupos =
+    resumen_resolucion_ITS_integracion
+  
+)
+
+
+# ------------------------------------------------------------
+# Validación previa a la exportación
+# ------------------------------------------------------------
+
+stopifnot(
+  
+  length(tablas_caracterizacion_taxonomica_integracion) == 10,
+  
+  # Caracterización completa 16S
+  
+  nrow(resumen_familias_16S_integracion) == 691 * 4,
+  
+  length(
+    unique(resumen_familias_16S_integracion$Familia)
+  ) == 691,
+  
+  # Caracterización completa ITS
+  
+  nrow(resumen_familias_ITS_integracion) == 160 * 4,
+  
+  length(
+    unique(resumen_familias_ITS_integracion$Familia)
+  ) == 160,
+  
+  # Familias dominantes
+  
+  nrow(familias_dominantes_16S_integracion) == 40,
+  
+  nrow(familias_dominantes_ITS_integracion) == 40,
+  
+  # Familias con desviación positiva
+  
+  nrow(familias_caracteristicas_16S_integracion) == 40,
+  
+  nrow(familias_caracteristicas_ITS_integracion) == 33,
+  
+  all(
+    familias_caracteristicas_16S_integracion$Diferencia_pp > 0
+  ),
+  
+  all(
+    familias_caracteristicas_ITS_integracion$Diferencia_pp > 0
+  ),
+  
+  # Resolución taxonómica por invernadero
+  
+  nrow(resolucion_taxonomica_16S_integracion) == 26,
+  
+  nrow(resolucion_taxonomica_ITS_integracion) == 26,
+  
+  # Resolución taxonómica por grupo
+  
+  nrow(resumen_resolucion_16S_integracion) == 4,
+  
+  nrow(resumen_resolucion_ITS_integracion) == 4,
+  
+  # Comprobación del formato de las tablas
+  
+  all(
+    vapply(
+      tablas_caracterizacion_taxonomica_integracion,
+      is.data.frame,
+      logical(1)
+    )
+  )
+  
+)
+
+
+# ------------------------------------------------------------
+# Exportación de las tablas taxonómicas
+# ------------------------------------------------------------
+
+validacion_exportacion_taxonomica_integracion <-
+  exportar_tablas_integracion(
+    
+    tablas = tablas_caracterizacion_taxonomica_integracion,
+    
+    directorio = directorio_resultados_integracion
+    
+  )
+
+
+# ------------------------------------------------------------
+# Presentación de los resultados
+# ------------------------------------------------------------
+
+print(
+  
+  validacion_exportacion_taxonomica_integracion,
+  
+  row.names = FALSE
+  
+)
+
+# ------------------------------------------------------------
+# 11.4.4. Caracterización funcional MetaCyc y FUNGuild
+# ------------------------------------------------------------
+
+
+# ------------------------------------------------------------
+# 11.4.4.1. Caracterización funcional MetaCyc
+# ------------------------------------------------------------
+
+
+# Selección de las anotaciones de las 572 rutas analizadas
+
+ids_rutas_MetaCyc_integracion <- colnames(
+  matriz_MetaCyc_integracion
+)
+
+
+tabla_anotaciones_MetaCyc_integracion <- unique(
+  
+  anotaciones_MetaCyc_integracion[
+    anotaciones_MetaCyc_integracion$Ruta_MetaCyc %in%
+      ids_rutas_MetaCyc_integracion,
+    
+    c("Ruta_MetaCyc", "Descripcion"),
+    
+    drop = FALSE
+  ]
+  
+)
+
+
+# Validación de la correspondencia de las anotaciones
+
+stopifnot(
+  
+  length(ids_rutas_MetaCyc_integracion) == 572,
+  
+  !anyDuplicated(
+    tabla_anotaciones_MetaCyc_integracion$Ruta_MetaCyc
+  )
+  
+)
+
+
+# Ordenación de las anotaciones según la matriz original
+
+tabla_anotaciones_MetaCyc_integracion <-
+  tabla_anotaciones_MetaCyc_integracion[
+    
+    match(
+      ids_rutas_MetaCyc_integracion,
+      tabla_anotaciones_MetaCyc_integracion$Ruta_MetaCyc
+    ),
+    
+    ,
+    
+    drop = FALSE
+    
+  ]
+
+
+# Conservación del identificador si falta alguna descripción
+
+tabla_anotaciones_MetaCyc_integracion$Ruta_MetaCyc <-
+  ids_rutas_MetaCyc_integracion
+
+
+rownames(tabla_anotaciones_MetaCyc_integracion) <- NULL
+
+
+# Diagnóstico de la cobertura de las anotaciones
+
+anotacion_disponible_MetaCyc_integracion <-
+  !is.na(tabla_anotaciones_MetaCyc_integracion$Descripcion) &
+  nzchar(
+    trimws(tabla_anotaciones_MetaCyc_integracion$Descripcion)
+  )
+
+
+cobertura_anotaciones_MetaCyc_integracion <- data.frame(
+  
+  Rutas_totales = length(ids_rutas_MetaCyc_integracion),
+  
+  Rutas_anotadas = sum(
+    anotacion_disponible_MetaCyc_integracion
+  ),
+  
+  Rutas_sin_anotacion = sum(
+    !anotacion_disponible_MetaCyc_integracion
+  ),
+  
+  Cobertura_porcentaje = 100 * mean(
+    anotacion_disponible_MetaCyc_integracion
+  )
+  
+)
+
+
+# ------------------------------------------------------------
+# Función para incorporar las descripciones biológicas
+# ------------------------------------------------------------
+
+anotar_tabla_MetaCyc_integracion <- function(tabla) {
+  
+  stopifnot(
+    is.data.frame(tabla),
+    "Ruta_MetaCyc" %in% names(tabla)
+  )
+  
+  tabla$Descripcion <-
+    tabla_anotaciones_MetaCyc_integracion$Descripcion[
+      
+      match(
+        tabla$Ruta_MetaCyc,
+        tabla_anotaciones_MetaCyc_integracion$Ruta_MetaCyc
+      )
+      
+    ]
+  
+  # Situar la descripción junto al identificador de la ruta
+  
+  columnas_restantes <- setdiff(
+    names(tabla),
+    c("Grupo", "Ruta_MetaCyc", "Descripcion")
+  )
+  
+  tabla <- tabla[, c(
+    "Grupo",
+    "Ruta_MetaCyc",
+    "Descripcion",
+    columnas_restantes
+  ), drop = FALSE]
+  
+  return(tabla)
+  
+}
+
+
+# ------------------------------------------------------------
+# Preparación de las tablas anotadas
+# ------------------------------------------------------------
+
+resumen_MetaCyc_anotado_integracion <-
+  anotar_tabla_MetaCyc_integracion(
+    resumen_MetaCyc_integracion
+  )
+
+
+rutas_dominantes_MetaCyc_anotadas_integracion <-
+  anotar_tabla_MetaCyc_integracion(
+    rutas_dominantes_MetaCyc_integracion
+  )
+
+
+rutas_caracteristicas_MetaCyc_anotadas_integracion <-
+  anotar_tabla_MetaCyc_integracion(
+    rutas_caracteristicas_MetaCyc_integracion
+  )
+
+
+# ------------------------------------------------------------
+# Organización de las tablas de exportación
+# ------------------------------------------------------------
+
+tablas_caracterizacion_MetaCyc_integracion <- list(
+  
+  metacyc_resumen_completo =
+    resumen_MetaCyc_anotado_integracion,
+  
+  metacyc_rutas_dominantes =
+    rutas_dominantes_MetaCyc_anotadas_integracion,
+  
+  metacyc_rutas_desviacion_positiva =
+    rutas_caracteristicas_MetaCyc_anotadas_integracion,
+  
+  metacyc_rutas_perfiles_identicos =
+    rutas_identicas_MetaCyc_integracion,
+  
+  metacyc_anotaciones =
+    tabla_anotaciones_MetaCyc_integracion
+  
+)
+
+
+# ------------------------------------------------------------
+# Validación previa a la exportación
+# ------------------------------------------------------------
+
+stopifnot(
+  
+  length(tablas_caracterizacion_MetaCyc_integracion) == 5,
+  
+  nrow(resumen_MetaCyc_anotado_integracion) == 2288,
+  
+  ncol(resumen_MetaCyc_anotado_integracion) == 11,
+  
+  nrow(rutas_dominantes_MetaCyc_anotadas_integracion) == 40,
+  
+  nrow(rutas_caracteristicas_MetaCyc_anotadas_integracion) == 40,
+  
+  nrow(rutas_identicas_MetaCyc_integracion) == 25,
+  
+  nrow(tabla_anotaciones_MetaCyc_integracion) == 572,
+  
+  identical(
+    tabla_anotaciones_MetaCyc_integracion$Ruta_MetaCyc,
+    ids_rutas_MetaCyc_integracion
+  ),
+  
+  all(
+    rutas_caracteristicas_MetaCyc_anotadas_integracion$
+      Diferencia_pp > 0
+  ),
+  
+  all(
+    vapply(
+      tablas_caracterizacion_MetaCyc_integracion,
+      is.data.frame,
+      logical(1)
+    )
+  )
+  
+)
+
+
+# ------------------------------------------------------------
+# Exportación de las tablas MetaCyc
+# ------------------------------------------------------------
+
+validacion_exportacion_MetaCyc_integracion <-
+  exportar_tablas_integracion(
+    
+    tablas = tablas_caracterizacion_MetaCyc_integracion,
+    
+    directorio = directorio_resultados_integracion
+    
+  )
+
+
+# ------------------------------------------------------------
+# Presentación de los resultados
+# ------------------------------------------------------------
+
+print(
+  cobertura_anotaciones_MetaCyc_integracion,
+  row.names = FALSE
+)
+
+
+print(
+  validacion_exportacion_MetaCyc_integracion,
+  row.names = FALSE
+)
+
+# ------------------------------------------------------------
+# 11.4.4.2. Caracterización funcional FUNGuild
+# ------------------------------------------------------------
+
+
+# ------------------------------------------------------------
+# Preparación de la tabla de categorías simples y compuestas
+# ------------------------------------------------------------
+
+# Validación de la estructura del objeto original
+
+stopifnot(
+  
+  is.data.frame(numero_categorias_gremios_integracion),
+  
+  identical(
+    names(numero_categorias_gremios_integracion),
+    c("Tipo", "Categorias")
+  ),
+  
+  nrow(numero_categorias_gremios_integracion) == 2
+  
+)
+
+
+# Copia de la tabla original
+
+tabla_numero_categorias_gremios_integracion <-
+  numero_categorias_gremios_integracion
+
+
+# Renombrado de las columnas para la exportación
+
+names(tabla_numero_categorias_gremios_integracion) <- c(
+  "Tipo_categoria",
+  "Numero_categorias"
+)
+
+
+# Validación de la conservación de los valores
+
+stopifnot(
+  
+  identical(
+    tabla_numero_categorias_gremios_integracion$Tipo_categoria,
+    numero_categorias_gremios_integracion$Tipo
+  ),
+  
+  identical(
+    tabla_numero_categorias_gremios_integracion$Numero_categorias,
+    numero_categorias_gremios_integracion$Categorias
+  ),
+  
+  sum(
+    tabla_numero_categorias_gremios_integracion$Numero_categorias
+  ) == 72
+  
+)
+
+
+# ------------------------------------------------------------
+# Organización de las tablas de FUNGuild
+# ------------------------------------------------------------
+
+tablas_caracterizacion_gremios_integracion <- list(
+  
+  funguild_resumen_completo =
+    resumen_gremios_integracion,
+  
+  funguild_gremios_dominantes =
+    gremios_dominantes_integracion,
+  
+  funguild_gremios_desviacion_positiva =
+    gremios_caracteristicos_integracion,
+  
+  funguild_numero_categorias =
+    tabla_numero_categorias_gremios_integracion,
+  
+  funguild_complejidad_grupos =
+    resumen_complejidad_gremios_integracion
+  
+)
+
+
+# ------------------------------------------------------------
+# Validación previa a la exportación
+# ------------------------------------------------------------
+
+stopifnot(
+  
+  length(tablas_caracterizacion_gremios_integracion) == 5,
+  
+  # Caracterización completa
+  
+  nrow(resumen_gremios_integracion) == 72 * 4,
+  
+  length(
+    unique(resumen_gremios_integracion$Gremio)
+  ) == 72,
+  
+  # Gremios dominantes
+  
+  nrow(gremios_dominantes_integracion) == 38,
+  
+  all(
+    gremios_dominantes_integracion$Abundancia_media > 0
+  ),
+  
+  # Gremios con desviación positiva
+  
+  nrow(gremios_caracteristicos_integracion) == 36,
+  
+  all(
+    gremios_caracteristicos_integracion$Diferencia_pp > 0
+  ),
+  
+  # Número de categorías simples y compuestas
+  
+  nrow(tabla_numero_categorias_gremios_integracion) == 2,
+  
+  sum(
+    tabla_numero_categorias_gremios_integracion$
+      Numero_categorias
+  ) == 72,
+  
+  # Complejidad funcional por grupo
+  
+  nrow(resumen_complejidad_gremios_integracion) == 4,
+  
+  all(
+    abs(
+      resumen_complejidad_gremios_integracion$
+        Abundancia_simple +
+        resumen_complejidad_gremios_integracion$
+        Abundancia_compuesta - 100
+    ) < 1e-6
+  ),
+  
+  # Comprobación del formato de las tablas
+  
+  all(
+    vapply(
+      tablas_caracterizacion_gremios_integracion,
+      is.data.frame,
+      logical(1)
+    )
+  )
+  
+)
+
+
+# ------------------------------------------------------------
+# Exportación de las tablas FUNGuild
+# ------------------------------------------------------------
+
+validacion_exportacion_gremios_integracion <-
+  exportar_tablas_integracion(
+    
+    tablas = tablas_caracterizacion_gremios_integracion,
+    
+    directorio = directorio_resultados_integracion
+    
+  )
+
+
+# ------------------------------------------------------------
+# Presentación de los resultados
+# ------------------------------------------------------------
+
+
+# Número de categorías simples y compuestas
+
+print(
+  
+  tabla_numero_categorias_gremios_integracion,
+  
+  row.names = FALSE
+  
+)
+
+
+# Validación de los archivos exportados
+
+print(
+  
+  validacion_exportacion_gremios_integracion,
+  
+  row.names = FALSE
+  
+)
+
+
+# Recuperación de la comprobación pendiente de MetaCyc
+
+print(
+  
+  cobertura_anotaciones_MetaCyc_integracion,
+  
+  row.names = FALSE
   
 )

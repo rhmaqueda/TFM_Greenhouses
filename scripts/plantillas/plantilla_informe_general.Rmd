@@ -1,0 +1,746 @@
+---
+lang: es-ES
+output:
+  word_document:
+    toc: false
+    number_sections: false
+params:
+  proyecto: 'PROSUELO'
+  raiz_proyecto: '.'
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  warning = FALSE,
+  message = FALSE,
+  error = FALSE,
+  fig.align = 'center',
+  out.width = '100%',
+  dpi = 300
+)
+
+proyecto <- params$proyecto
+stopifnot(proyecto %in% proyectos_informes)
+
+contenido <- contenidos_documentales_generales[[proyecto]]
+metodologia <- contenido$metodologia
+resultados <- contenido$resultados
+identificacion <- contenido$identificacion
+configuracion <- configuracion_documental_general_informes
+
+stopifnot(
+  nrow(identificacion) == 1L,
+  length(metodologia) == 16L,
+  length(resultados) == 11L
+)
+```
+
+```{r results='asis'}
+parrafo_portada <- function(texto, tamano, negrita = FALSE) {
+  texto <- gsub('&', '&amp;', texto, fixed = TRUE)
+  texto <- gsub('<', '&lt;', texto, fixed = TRUE)
+  texto <- gsub('>', '&gt;', texto, fixed = TRUE)
+  paste0(
+    '<w:p><w:pPr>',
+    '<w:jc w:val="center"/>',
+    '<w:spacing w:before="240" w:after="240"/>',
+    '</w:pPr><w:r><w:rPr>',
+    if (negrita) '<w:b/>' else '',
+    '<w:color w:val="244B5A"/>',
+    '<w:sz w:val="', tamano * 2, '"/>',
+    '</w:rPr><w:t xml:space="preserve">',
+    texto,
+    '</w:t></w:r></w:p>'
+  )
+}
+
+cat('```{=openxml}\n')
+
+cat('<w:p><w:pPr><w:spacing w:before="1800"/></w:pPr></w:p>\n')
+
+cat(parrafo_portada('INFORME TÉCNICO DE RESULTADOS', 18, TRUE), '\n')
+
+cat(parrafo_portada(paste('PROYECTO', proyecto), 26, TRUE), '\n')
+
+cat(parrafo_portada(configuracion$titulo, 22, TRUE), '\n')
+
+cat(parrafo_portada(
+  'Caracterización del suelo y sus comunidades microbiológicas',
+  13
+), '\n')
+
+cat(parrafo_portada(
+  paste('Invernaderos caracterizados:', identificacion$N_invernaderos),
+  12
+), '\n')
+
+cat(parrafo_portada(
+  paste('Muestras de suelo:', identificacion$N_muestras),
+  12
+), '\n')
+
+cat(parrafo_portada(
+  paste('Propietarios participantes:', identificacion$N_propietarios),
+  12
+), '\n')
+
+cat(parrafo_portada(format(Sys.Date(), '%Y'), 14), '\n')
+
+cat('```\n\n')
+```
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+**Índice de contenidos**
+
+```{=openxml}
+<w:p><w:r><w:fldChar w:fldCharType="begin" w:dirty="true"/></w:r><w:r><w:instrText xml:space="preserve"> TOC \o "1-3" \h \z \u </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>Actualizar índice en Word.</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p>
+```
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# Resumen ejecutivo
+
+```{r results='asis'}
+incluir_texto_general_informes(contenido$resumen_ejecutivo)
+```
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# 1. Introducción
+
+```{r results='asis'}
+incluir_texto_general_informes(metodologia$introduccion)
+```
+
+# 2. Objetivos
+
+## 2.1. Objetivo general
+
+```{r results='asis'}
+incluir_texto_general_informes(metodologia$objetivo_general)
+```
+
+## 2.2. Objetivos específicos
+
+```{r results='asis'}
+incluir_lista_general_informes(metodologia$objetivos_especificos)
+```
+
+# 3. Materiales y métodos
+
+## 3.1. Diseño y caracterización del muestreo
+
+```{r results='asis'}
+incluir_texto_general_informes(metodologia$muestreo)
+```
+
+## 3.2. Caracterización fisicoquímica del suelo
+
+```{r results='asis'}
+incluir_texto_general_informes(metodologia$edafica)
+```
+
+## 3.3. Caracterización molecular de las comunidades
+
+```{r results='asis'}
+incluir_texto_general_informes(metodologia$molecular)
+```
+
+## 3.4. Diversidad microbiológica
+
+### 3.4.1. Diversidad alfa
+
+```{r results='asis'}
+incluir_texto_general_informes(metodologia$diversidad_alfa)
+```
+
+### 3.4.2. Diversidad beta
+
+```{r results='asis'}
+incluir_texto_general_informes(metodologia$diversidad_beta)
+```
+
+## 3.5. Composición taxonómica
+
+```{r results='asis'}
+incluir_texto_general_informes(metodologia$taxonomia)
+```
+
+## 3.6. Caracterización de arqueas
+
+```{r results='asis'}
+incluir_texto_general_informes(metodologia$arqueas)
+```
+
+## 3.7. Predicción del potencial funcional procariota
+
+### 3.7.1. Predicciones mediante PICRUSt2
+
+```{r results='asis'}
+incluir_texto_general_informes(metodologia$picrust2)
+```
+
+### 3.7.2. Panel de funciones biogeoquímicas
+
+```{r results='asis'}
+incluir_texto_general_informes(metodologia$panel_biogeoquimico)
+```
+
+### 3.7.3. Rutas metabólicas MetaCyc
+
+```{r results='asis'}
+incluir_texto_general_informes(metodologia$metacyc)
+```
+
+## 3.8. Asignación funcional fúngica mediante FUNGuild
+
+```{r results='asis'}
+incluir_texto_general_informes(metodologia$funguild)
+```
+
+## 3.9. Integración multivariante
+
+```{r results='asis'}
+incluir_texto_general_informes(metodologia$integracion)
+```
+
+## 3.10. Tratamiento estadístico y presentación de resultados
+
+```{r results='asis'}
+incluir_texto_general_informes(metodologia$estadistica)
+```
+
+El tratamiento y la presentación de los resultados se realizaron en R, utilizando, entre otros recursos, el paquete vegan para los análisis ecológicos.
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# 4. Caracterización del muestreo y manejo agrícola
+
+```{r results='asis'}
+incluir_texto_general_informes(resultados$muestreo_manejo)
+```
+
+## 4.1. Caracterización del muestreo
+
+**Tabla 1. Resumen del diseño de muestreo.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "identificacion", tamano = 9)
+```
+
+
+**Tabla 2. Distribución de las muestras por invernadero.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "muestreo", tamano = 9)
+```
+
+
+```{r out.width = "100%"}
+incluir_figura_general_informes(proyecto = proyecto, nombre = "muestreo")
+```
+
+*Figura 1. Distribución del esfuerzo de muestreo.*
+
+## 4.2. Características del manejo agrícola
+
+**Tabla 3. Características del manejo agrícola registrado.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "manejo", tamano = 9)
+```
+
+
+```{r out.width = "100%"}
+incluir_figura_general_informes(proyecto = proyecto, nombre = "manejo")
+```
+
+*Figura 2. Distribución de las principales prácticas de manejo.*
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# 5. Caracterización edáfica
+
+```{r results='asis'}
+incluir_texto_general_informes(resultados$edafica)
+```
+
+## 5.1. Propiedades fisicoquímicas
+
+**Tabla 4. Estadísticos descriptivos de las propiedades edáficas.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "edafica", tamano = 8)
+```
+
+
+```{r out.width = "100%"}
+incluir_figura_general_informes(proyecto = proyecto, nombre = "edafica")
+```
+
+*Figura 3. Distribución de las propiedades edáficas entre invernaderos.*
+
+## 5.2. Caracterización textural
+
+**Tabla 5. Clases texturales registradas por invernadero.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "textura", tamano = 9)
+```
+
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# 6. Diversidad microbiológica
+
+```{r results='asis'}
+incluir_texto_general_informes(resultados$diversidad)
+```
+
+## 6.1. Profundidad de secuenciación
+
+**Tabla 6. Estadísticos descriptivos de la profundidad de secuenciación.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "profundidad_secuenciacion", tamano = 8)
+```
+
+
+## 6.2. Diversidad alfa
+
+**Tabla 7. Indicadores de diversidad alfa procariota (16S).**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "diversidad_alfa_16s", tamano = 8)
+```
+
+
+**Tabla 8. Indicadores de diversidad alfa fúngica (ITS).**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "diversidad_alfa_its", tamano = 8)
+```
+
+
+```{r out.width = "100%"}
+incluir_figura_general_informes(proyecto = proyecto, nombre = "diversidad_alfa")
+```
+
+*Figura 4. Distribución de los indicadores de diversidad alfa.*
+
+## 6.3. Diversidad beta
+
+**Tabla 9. Variación representada por los ejes de las ordenaciones globales.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "diversidad_beta", tamano = 9)
+```
+
+
+```{r out.width = "100%"}
+incluir_figura_general_informes(proyecto = proyecto, nombre = "diversidad_beta_16s")
+```
+
+*Figura 5. Ordenación PCoA de las comunidades procariotas.*
+
+```{r out.width = "100%"}
+incluir_figura_general_informes(proyecto = proyecto, nombre = "diversidad_beta_its")
+```
+
+*Figura 6. Ordenación PCoA de las comunidades fúngicas.*
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# 7. Composición taxonómica
+
+```{r results='asis'}
+incluir_texto_general_informes(resultados$taxonomia)
+```
+
+## 7.1. Composición taxonómica procariota
+
+### 7.1.1. Composición a nivel de filo
+
+**Tabla 10. Principales filos de los perfiles procariotas.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "taxonomia_filo_16s", tamano = 8)
+```
+
+
+```{r out.width = "100%"}
+incluir_figura_general_informes(proyecto = proyecto, nombre = "filos_16s")
+```
+
+*Figura 7. Composición procariota a nivel de filo.*
+
+### 7.1.2. Composición a nivel de familia
+
+**Tabla 11. Principales familias de los perfiles procariotas.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "taxonomia_familia_16s", tamano = 8)
+```
+
+
+```{r out.width = "100%"}
+incluir_figura_general_informes(proyecto = proyecto, nombre = "familias_16s")
+```
+
+*Figura 8. Composición procariota a nivel de familia.*
+
+## 7.2. Composición taxonómica fúngica
+
+### 7.2.1. Composición a nivel de filo
+
+**Tabla 12. Principales filos de los perfiles fúngicos.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "taxonomia_filo_its", tamano = 8)
+```
+
+
+```{r out.width = "100%"}
+incluir_figura_general_informes(proyecto = proyecto, nombre = "filos_its")
+```
+
+*Figura 9. Composición fúngica a nivel de filo.*
+
+### 7.2.2. Composición a nivel de familia
+
+**Tabla 13. Principales familias de los perfiles fúngicos.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "taxonomia_familia_its", tamano = 8)
+```
+
+
+```{r out.width = "100%"}
+incluir_figura_general_informes(proyecto = proyecto, nombre = "familias_its")
+```
+
+*Figura 10. Composición fúngica a nivel de familia.*
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# 8. Caracterización de arqueas
+
+```{r results='asis'}
+incluir_texto_general_informes(resultados$arqueas)
+```
+
+**Tabla 14. Estadísticos descriptivos de la abundancia relativa de arqueas.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "arqueas", tamano = 8)
+```
+
+
+```{r out.width = "100%"}
+incluir_figura_general_informes(proyecto = proyecto, nombre = "arqueas")
+```
+
+*Figura 11. Abundancia relativa de arqueas por invernadero.*
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# 9. Potencial funcional procariota
+
+## 9.1. Calidad y cobertura de las predicciones
+
+```{r results='asis'}
+incluir_texto_general_informes(resultados$picrust2_calidad)
+```
+
+**Tabla 15. Indicadores de calidad y cobertura de PICRUSt2.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "picrust2_calidad", tamano = 8)
+```
+
+
+## 9.2. Panel de funciones biogeoquímicas
+
+```{r results='asis'}
+incluir_texto_general_informes(resultados$panel_biogeoquimico)
+```
+
+**Tabla 16. Resumen de la presencia predicha de funciones por ciclo y perfil.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "panel_biogeoquimico_resumen", tamano = 8)
+```
+
+
+Las figuras completas del panel biogeoquímico y los estadísticos descriptivos de sus 152 entradas se presentan en el Anexo I.
+
+## 9.3. Rutas metabólicas MetaCyc
+
+```{r results='asis'}
+incluir_texto_general_informes(resultados$metacyc)
+```
+
+**Tabla 17. Resumen del repertorio de rutas metabólicas predichas.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "metacyc_resumen", tamano = 9)
+```
+
+
+**Tabla 18. Principales rutas metabólicas MetaCyc.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "metacyc_predominantes", tamano = 8)
+```
+
+
+```{r out.width = "100%"}
+incluir_figura_general_informes(proyecto = proyecto, nombre = "metacyc")
+```
+
+*Figura 12. Rutas metabólicas MetaCyc con mayor abundancia relativa media.*
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# 10. Potencial funcional fúngico
+
+## 10.1. Cobertura de las asignaciones funcionales
+
+```{r results='asis'}
+incluir_texto_general_informes(resultados$funguild_cobertura)
+```
+
+**Tabla 19. Indicadores de cobertura de las asignaciones FUNGuild.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "funguild_cobertura", tamano = 8)
+```
+
+
+## 10.2. Composición de los gremios funcionales
+
+```{r results='asis'}
+incluir_texto_general_informes(resultados$funguild_gremios)
+```
+
+**Tabla 20. Resumen de las categorías funcionales fúngicas.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "funguild_resumen", tamano = 9)
+```
+
+
+**Tabla 21. Principales gremios funcionales fúngicos.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "funguild_predominantes", tamano = 8)
+```
+
+
+```{r out.width = "100%"}
+incluir_figura_general_informes(proyecto = proyecto, nombre = "funguild")
+```
+
+*Figura 13. Composición de los gremios funcionales asignados mediante FUNGuild.*
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# 11. Integración multivariante
+
+```{r results='asis'}
+incluir_texto_general_informes(resultados$integracion)
+```
+
+**Tabla 22. Distribución de los invernaderos en los grupos originales.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "integracion_grupos", tamano = 9)
+```
+
+
+**Tabla 23. Indicadores de integración multivariante por invernadero.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "integracion_invernaderos", tamano = 8)
+```
+
+
+```{r out.width = "100%"}
+incluir_figura_general_informes(proyecto = proyecto, nombre = "integracion")
+```
+
+*Figura 14. Ordenación multivariante integrada de los invernaderos.*
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# 12. Discusión integrada y limitaciones
+
+```{r results='asis'}
+incluir_texto_general_informes(contenido$discusion)
+```
+
+# 13. Conclusiones
+
+```{r results='asis'}
+incluir_lista_general_informes(contenido$conclusiones)
+```
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# Referencias
+
+## Referencias científicas
+
+```{r results='asis'}
+incluir_texto_general_informes(bibliografia_final_informes_generales[[proyecto]]$cientificas)
+```
+
+## Software
+
+```{r results='asis'}
+incluir_texto_general_informes(bibliografia_final_informes_generales[[proyecto]]$software)
+```
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# Anexo I. Panel de funciones biogeoquímicas
+
+Este anexo presenta los resultados detallados del panel de funciones seleccionadas para los ciclos del carbono, nitrógeno, fósforo y azufre.
+
+Las abundancias corresponden a predicciones funcionales y deben interpretarse dentro de cada tipo de perfil: rutas metabólicas, enzimas y ortólogos KEGG. La prevalencia indica el porcentaje de invernaderos con abundancia predicha positiva.
+
+Las figuras representan la posición relativa de cada invernadero respecto a la distribución de su propio proyecto. Estas posiciones no constituyen categorías de calidad ni de actividad biológica.
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+## I.1. Ciclo del carbono
+
+```{r out.width = "100%"}
+incluir_figura_general_informes(proyecto = proyecto, nombre = "panel_carbono")
+```
+
+*Figura 15. Posición relativa de las funciones del ciclo del carbono.*
+
+**Tabla 24. Estadísticos descriptivos de las funciones del ciclo del carbono.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "panel_biogeoquimico_C", tamano = 8)
+```
+
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+## I.2. Ciclo del nitrógeno
+
+```{r out.width = "100%"}
+incluir_figura_general_informes(proyecto = proyecto, nombre = "panel_nitrogeno")
+```
+
+*Figura 16. Posición relativa de las funciones del ciclo del nitrógeno.*
+
+**Tabla 25. Estadísticos descriptivos de las funciones del ciclo del nitrógeno.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "panel_biogeoquimico_N", tamano = 8)
+```
+
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+## I.3. Ciclo del fósforo
+
+```{r out.width = "100%"}
+incluir_figura_general_informes(proyecto = proyecto, nombre = "panel_fosforo")
+```
+
+*Figura 17. Posición relativa de las funciones del ciclo del fósforo.*
+
+**Tabla 26. Estadísticos descriptivos de las funciones del ciclo del fósforo.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "panel_biogeoquimico_P", tamano = 8)
+```
+
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+## I.4. Ciclo del azufre
+
+```{r out.width = "100%"}
+incluir_figura_general_informes(proyecto = proyecto, nombre = "panel_azufre")
+```
+
+*Figura 18. Posición relativa de las funciones del ciclo del azufre.*
+
+**Tabla 27. Estadísticos descriptivos de las funciones del ciclo del azufre.**
+
+```{r}
+incluir_tabla_general_informes(proyecto = proyecto, nombre = "panel_biogeoquimico_S", tamano = 8)
+```
+
+
+```{=openxml}
+<w:p><w:r><w:br w:type="page"/></w:r></w:p>
+```
+
+# Anexo II. Documentación complementaria
+
+El informe general se complementa con las tablas de resultados exportadas en formato CSV y las fichas individualizadas de los invernaderos del proyecto.
+
+## II.1. Catálogos funcionales completos
+
+Los catálogos completos de rutas MetaCyc y gremios funcionales FUNGuild se facilitan como archivos complementarios, evitando reproducir en el cuerpo del informe tablas de gran extensión.
+
+- `metacyc_general.csv`: estadísticos descriptivos del catálogo completo de rutas MetaCyc.
+- `funguild_gremios_general.csv`: estadísticos descriptivos del catálogo completo de gremios funcionales.
+
+## II.2. Fichas individualizadas
+
+Cada invernadero dispone de una ficha técnica individualizada que recoge sus principales resultados edáficos, microbiológicos y funcionales, contextualizados respecto al conjunto de invernaderos del proyecto.
+
+```{r results='asis'}
+cat(paste0(
+  'Número de fichas individualizadas: ',
+  identificacion$N_invernaderos,
+  '\n\n'
+))
+```
+

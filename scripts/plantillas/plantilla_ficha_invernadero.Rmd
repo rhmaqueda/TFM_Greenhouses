@@ -1,0 +1,1167 @@
+---
+output:
+  word_document:
+    toc: false
+    number_sections: false
+params:
+  proyecto: 'PROSUELO'
+  id_invernadero: 'AB__AB1'
+  raiz_proyecto: '.'
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = FALSE,
+  warning = FALSE,
+  message = FALSE,
+  error = FALSE,
+  fig.align = 'center',
+  dpi = 300
+)
+
+knitr::opts_knit$set(
+  root.dir = params$raiz_proyecto
+)
+
+proyecto <- params$proyecto
+id <- params$id_invernadero
+
+stopifnot(proyecto %in% proyectos_informes)
+
+ficha <- tablas_presentacion_fichas_informes[[proyecto]][[id]]
+
+textos <- textos_fichas_informes[[proyecto]][[id]]
+
+stopifnot(!is.null(ficha), !is.null(textos))
+```
+
+# Ficha técnica individualizada
+
+**Caracterización edáfica, microbiológica y funcional del suelo**
+
+**Proyecto:** `r proyecto`
+
+**Invernadero:** `r id`
+
+**Número de muestras:** `r ficha$identificacion$N_muestras`
+
+**Fecha de generación:** `r format(Sys.Date(), '%d/%m/%Y')`
+
+Documento técnico de uso individualizado.
+
+Los resultados se contextualizan exclusivamente respecto al conjunto de invernaderos del proyecto.
+
+\newpage
+
+# 1. Identificación y caracterización del muestreo
+
+```{r results='asis'}
+cat(textos$muestreo, '\n\n')
+```
+
+```{r}
+identificacion <- ficha$identificacion
+
+tabla_identificacion <- data.frame(
+  Indicador = c(
+    'Proyecto',
+    'Código de propietario',
+    'Código de invernadero',
+    'Identificador',
+    'Número de muestras',
+    'Códigos de muestras',
+    'Tipo de muestreo'
+  ),
+  Valor = c(
+    identificacion$Proyecto,
+    identificacion$Owner_id,
+    identificacion$Greenhouse_id,
+    identificacion$ID_invernadero,
+    identificacion$N_muestras,
+    identificacion$Codigos_muestras,
+    identificacion$Tipos_muestreo
+  )
+)
+
+crear_tabla_word_informes(tabla_identificacion, titulo = 'Identificación del invernadero')
+```
+
+# 2. Caracterización del manejo
+
+Información de manejo registrada para el invernadero en los datos del proyecto.
+
+```{r}
+crear_tabla_word_informes(presentar_tabla_manejo_informes(ficha$manejo), titulo = "Variables de manejo", tamano = 9)
+```
+
+# 3. Caracterización edáfica
+
+```{r results='asis'}
+cat(textos$edafica, '\n\n')
+```
+
+```{r}
+crear_tabla_word_informes(presentar_tabla_referencia_informes(ficha$edafica, diccionario_edafico_informes), titulo = "Indicadores fisicoquímicos del suelo", tamano = 8.5)
+```
+
+Q1–Q3: intervalo comprendido entre el primer y el tercer cuartil. n: número de observaciones válidas utilizadas.
+
+## 3.1. Textura del suelo
+
+```{r}
+crear_tabla_word_informes(ficha$textura, titulo = "Clases texturales registradas", tamano = 9)
+```
+
+Los números entre paréntesis indican el número de muestras de cada clase textural.
+
+\newpage
+
+# 4. Diversidad microbiológica
+
+## 4.1. Profundidad de secuenciación
+
+El número de lecturas constituye un indicador técnico del esfuerzo de secuenciación y no una medida directa de diversidad.
+
+```{r}
+for (marcador in c('16S', 'ITS')) {
+
+  seleccion <- ficha$diversidad_alfa[
+    ficha$diversidad_alfa$Marcador == marcador &
+      grepl('^lecturas_', ficha$diversidad_alfa$Variable),
+    , drop = FALSE
+  ]
+
+  tabla <- presentar_tabla_referencia_informes(
+    seleccion, diccionario_alfa_informes
+  )
+
+  tabla$Indicador <- paste0(
+    tabla$Indicador, ' (', marcador, ')'
+  )
+
+  if (marcador == '16S') {
+    tabla_lecturas <- tabla
+  } else {
+    tabla_lecturas <- rbind(tabla_lecturas, tabla)
+  }
+}
+
+crear_tabla_word_informes(
+  tabla_lecturas,
+  titulo = 'Profundidad de secuenciación'
+)
+```
+
+## 4.2. Diversidad alfa
+
+```{r results='asis'}
+cat(textos$diversidad, '\n\n')
+```
+
+### Comunidad procariota (16S)
+
+```{r}
+crear_tabla_word_informes(presentar_tabla_referencia_informes(subset(ficha$diversidad_alfa, Marcador == '16S' & !grepl('^lecturas_', Variable)), diccionario_alfa_informes), titulo = "Diversidad alfa procariota", tamano = 9)
+```
+
+### Comunidad fúngica (ITS)
+
+```{r}
+crear_tabla_word_informes(presentar_tabla_referencia_informes(subset(ficha$diversidad_alfa, Marcador == 'ITS' & !grepl('^lecturas_', Variable)), diccionario_alfa_informes), titulo = "Diversidad alfa fúngica", tamano = 9)
+```
+
+## 4.3. Diversidad beta
+
+Las ordenaciones PCoA proceden del análisis global de diversidad beta basado en distancias de Bray-Curtis. Se representa el invernadero individualizado junto a los restantes invernaderos de su proyecto.
+
+```{r}
+crear_tabla_word_informes(presentar_tabla_beta_informes(ficha$diversidad_beta), titulo = "Coordenadas y variación explicada", tamano = 9)
+```
+
+```{r out.width='90%', fig.cap="Ordenación PCoA de la comunidad procariota."}
+incluir_figura_ficha(proyecto, id, "diversidad_beta_16S")
+```
+
+```{r out.width='90%', fig.cap="Ordenación PCoA de la comunidad fúngica."}
+incluir_figura_ficha(proyecto, id, "diversidad_beta_ITS")
+```
+
+\newpage
+
+# 5. Composición taxonómica
+
+Se presentan hasta cinco filos y diez familias con abundancia positiva y mayor representación en el invernadero para cada marcador. Los porcentajes conservan su escala original y no se renormalizan sobre los taxones seleccionados.
+
+## 5.1. Filos procariotas (16S)
+
+```{r results='asis'}
+cat(textos$taxonomia[['filo_16s']], '\n\n')
+```
+
+```{r}
+crear_tabla_word_informes(presentar_tabla_taxonomica_informes(ficha$taxonomia[['filo_16s']]), titulo = "5.1. Filos procariotas (16S)", tamano = 9)
+```
+
+```{r out.width='100%', fig.cap="Composición taxonómica: Filos (16S)."}
+incluir_figura_ficha(proyecto, id, "composicion_filo_16s")
+```
+
+
+## 5.2. Familias procariotas (16S)
+
+```{r results='asis'}
+cat(textos$taxonomia[['familia_16s']], '\n\n')
+```
+
+```{r}
+crear_tabla_word_informes(presentar_tabla_taxonomica_informes(ficha$taxonomia[['familia_16s']]), titulo = "5.2. Familias procariotas (16S)", tamano = 9)
+```
+
+```{r out.width='100%', fig.cap="Composición taxonómica: Familias (16S)."}
+incluir_figura_ficha(proyecto, id, "composicion_familia_16s")
+```
+
+
+## 5.3. Filos fúngicos (ITS)
+
+```{r results='asis'}
+cat(textos$taxonomia[['filo_its']], '\n\n')
+```
+
+```{r}
+crear_tabla_word_informes(presentar_tabla_taxonomica_informes(ficha$taxonomia[['filo_its']]), titulo = "5.3. Filos fúngicos (ITS)", tamano = 9)
+```
+
+```{r out.width='100%', fig.cap="Composición taxonómica: Filos (ITS)."}
+incluir_figura_ficha(proyecto, id, "composicion_filo_its")
+```
+
+
+## 5.4. Familias fúngicas (ITS)
+
+```{r results='asis'}
+cat(textos$taxonomia[['familia_its']], '\n\n')
+```
+
+```{r}
+crear_tabla_word_informes(presentar_tabla_taxonomica_informes(ficha$taxonomia[['familia_its']]), titulo = "5.4. Familias fúngicas (ITS)", tamano = 9)
+```
+
+```{r out.width='100%', fig.cap="Composición taxonómica: Familias (ITS)."}
+incluir_figura_ficha(proyecto, id, "composicion_familia_its")
+```
+
+
+\newpage
+
+# 6. Abundancia relativa de arqueas
+
+```{r results='asis'}
+cat(textos$arqueas, '\n\n')
+```
+
+```{r}
+crear_tabla_word_informes(presentar_tabla_arqueas_informes(ficha$arqueas), titulo = "Abundancia relativa de arqueas", tamano = 9)
+```
+
+# 7. Potencial funcional predicho mediante PICRUSt2
+
+## 7.1. Calidad y cobertura de la predicción
+
+```{r results='asis'}
+cat(textos$picrust2, '\n\n')
+```
+
+```{r}
+crear_tabla_word_informes(presentar_tabla_calidad_informes(ficha$picrust2_calidad, diccionario_picrust2_calidad_informes), titulo = "Indicadores de calidad de PICRUSt2", tamano = 9)
+```
+
+## 7.2. Panel de ciclos biogeoquímicos
+
+```{r results='asis'}
+cat(textos$panel, '\n\n')
+```
+
+```{r}
+resumen_panel <- resumir_panel_biogeoquimico_ficha(ficha)
+
+tabla_presencia <- resumen_panel[, c(
+  'Ciclo',
+  'Funciones_evaluadas',
+  'Presencia_predicha',
+  'Sin_presencia_predicha'
+)]
+
+names(tabla_presencia) <- c(
+  'Ciclo',
+  'Entradas evaluadas',
+  'Presencia predicha',
+  'Sin presencia predicha'
+)
+
+crear_tabla_word_informes(
+  tabla_presencia,
+  titulo = 'Resumen de presencia funcional predicha'
+)
+```
+
+```{r}
+tabla_posicion <- resumen_panel[, c(
+  'Ciclo',
+  'Por_debajo_Q1',
+  'Dentro_Q1_Q3',
+  'Por_encima_Q3',
+  'No_detectadas_proyecto'
+)]
+
+names(tabla_posicion) <- c(
+  'Ciclo',
+  'Por debajo de Q1',
+  'Dentro de Q1–Q3',
+  'Por encima de Q3',
+  'No detectadas en el proyecto'
+)
+
+crear_tabla_word_informes(
+  tabla_posicion,
+  titulo = 'Contextualización del panel funcional',
+  tamano = 8.5
+)
+```
+
+Los resultados detallados de las 152 entradas funcionales se incluyen en el anexo I, separados por ciclo y tipo de perfil.
+
+## 7.3. Rutas metabólicas MetaCyc
+
+```{r results='asis'}
+cat(textos$metacyc, '\n\n')
+```
+
+```{r}
+crear_tabla_word_informes(presentar_tabla_funcional_informes(ficha$metacyc, 'metacyc'), titulo = "Rutas MetaCyc predominantes del proyecto", tamano = 8)
+```
+
+\newpage
+
+# 8. Caracterización funcional fúngica mediante FUNGuild
+
+## 8.1. Cobertura de las asignaciones
+
+```{r results='asis'}
+cat(textos$funguild, '\n\n')
+```
+
+```{r}
+crear_tabla_word_informes(presentar_tabla_calidad_informes(ficha$funguild_cobertura, diccionario_funguild_cobertura_informes), titulo = "Cobertura de las asignaciones funcionales", tamano = 9)
+```
+
+## 8.2. Gremios funcionales predominantes
+
+La selección corresponde a los diez gremios con mayor abundancia media en el proyecto. Las asignaciones combinadas se conservan sin dividir sus abundancias entre gremios.
+
+```{r}
+crear_tabla_word_informes(presentar_tabla_funcional_informes(ficha$funguild_gremios, 'funguild'), titulo = "Gremios funcionales predominantes", tamano = 8)
+```
+
+```{r out.width='100%', fig.cap="Contextualización de los gremios funcionales."}
+incluir_figura_ficha(proyecto, id, "funguild_gremios_funcionales")
+```
+
+\newpage
+
+# 9. Integración multivariante
+
+```{r results='asis'}
+cat(textos$integracion, '\n\n')
+```
+
+```{r}
+crear_tabla_word_informes(presentar_tabla_integracion_informes(ficha$integracion), titulo = "Indicadores de integración multivariante", tamano = 9)
+```
+
+```{r out.width='90%', fig.cap="Posición del invernadero en la ordenación integrada."}
+incluir_figura_ficha(proyecto, id, "integracion_multivariante")
+```
+
+# 10. Síntesis técnica y limitaciones
+
+## 10.1. Síntesis de los resultados
+
+```{r results='asis'}
+cat(textos$sintesis, '\n\n')
+```
+
+## 10.2. Consideraciones metodológicas
+
+```{r results='asis'}
+cat(paste0('- ', textos$limitaciones), sep = '\n'); cat('\n\n')
+```
+
+## 10.3. Convenciones de presentación
+
+- ND: dato no disponible. No equivale a una función o taxón no detectado.
+- Q1–Q3: intervalo intercuartílico del conjunto de invernaderos del proyecto.
+- Los símbolos de desigualdad asociados a valores próximos a cero indican límites de presentación decimal, no límites de detección analítica.
+- Las prevalencias funcionales corresponden al porcentaje de invernaderos del proyecto con abundancia positiva para cada entrada.
+
+\newpage
+
+# Anexo I. Panel funcional biogeoquímico detallado
+
+Se incluyen las 152 entradas funcionales del panel de PICRUSt2. Los resultados se presentan por ciclo y perfil funcional, manteniendo los códigos originales y las anotaciones disponibles.
+
+Las abundancias de rutas metabólicas, enzimas y ortólogos no se suman ni se comparan como si pertenecieran a una única composición.
+
+\newpage
+
+## Ciclo del carbono
+
+### Rutas metabólicas
+
+```{r}
+tabla_panel <- ficha$picrust2_panel[['C']]
+
+tabla_panel <- tabla_panel[tabla_panel$perfil == 'pathways', , drop = FALSE]
+
+if (nrow(tabla_panel) > 0) {
+
+  tabla_panel <- presentar_tabla_funcional_informes(
+    tabla_panel,
+    tipo = 'picrust2'
+  )
+
+  # Dividir la información en dos tablas
+  # para evitar columnas excesivamente estrechas.
+
+  tabla_abundancia <- tabla_panel[, c(
+    'Codigo',
+    'Funcion',
+    'Invernadero_pct',
+    'Mediana_proyecto_pct',
+    'Intervalo_Q1_Q3_pct'
+  )]
+
+  tabla_contexto <- tabla_panel[, c(
+    'Codigo',
+    'Prevalencia_pct',
+    'Presencia',
+    'Posicion_relativa'
+  )]
+
+} else {
+
+  tabla_abundancia <- NULL
+  tabla_contexto <- NULL
+}
+
+if (!is.null(tabla_abundancia)) {
+  crear_tabla_word_informes(
+    tabla_abundancia,
+    titulo = 'Abundancias funcionales predichas',
+    tamano = 8.5
+  )
+} else {
+  knitr::asis_output(
+    'No hay entradas de este perfil en el panel.\n\n'
+  )
+}
+```
+
+```{r}
+if (!is.null(tabla_contexto)) {
+  crear_tabla_word_informes(
+    tabla_contexto,
+    titulo = 'Prevalencia y contextualización',
+    tamano = 8.5
+  )
+}
+```
+
+### Enzimas (EC)
+
+```{r}
+tabla_panel <- ficha$picrust2_panel[['C']]
+
+tabla_panel <- tabla_panel[tabla_panel$perfil == 'EC', , drop = FALSE]
+
+if (nrow(tabla_panel) > 0) {
+
+  tabla_panel <- presentar_tabla_funcional_informes(
+    tabla_panel,
+    tipo = 'picrust2'
+  )
+
+  # Dividir la información en dos tablas
+  # para evitar columnas excesivamente estrechas.
+
+  tabla_abundancia <- tabla_panel[, c(
+    'Codigo',
+    'Funcion',
+    'Invernadero_pct',
+    'Mediana_proyecto_pct',
+    'Intervalo_Q1_Q3_pct'
+  )]
+
+  tabla_contexto <- tabla_panel[, c(
+    'Codigo',
+    'Prevalencia_pct',
+    'Presencia',
+    'Posicion_relativa'
+  )]
+
+} else {
+
+  tabla_abundancia <- NULL
+  tabla_contexto <- NULL
+}
+
+if (!is.null(tabla_abundancia)) {
+  crear_tabla_word_informes(
+    tabla_abundancia,
+    titulo = 'Abundancias funcionales predichas',
+    tamano = 8.5
+  )
+} else {
+  knitr::asis_output(
+    'No hay entradas de este perfil en el panel.\n\n'
+  )
+}
+```
+
+```{r}
+if (!is.null(tabla_contexto)) {
+  crear_tabla_word_informes(
+    tabla_contexto,
+    titulo = 'Prevalencia y contextualización',
+    tamano = 8.5
+  )
+}
+```
+
+### Ortólogos KEGG (KO)
+
+```{r}
+tabla_panel <- ficha$picrust2_panel[['C']]
+
+tabla_panel <- tabla_panel[tabla_panel$perfil == 'KO', , drop = FALSE]
+
+if (nrow(tabla_panel) > 0) {
+
+  tabla_panel <- presentar_tabla_funcional_informes(
+    tabla_panel,
+    tipo = 'picrust2'
+  )
+
+  # Dividir la información en dos tablas
+  # para evitar columnas excesivamente estrechas.
+
+  tabla_abundancia <- tabla_panel[, c(
+    'Codigo',
+    'Funcion',
+    'Invernadero_pct',
+    'Mediana_proyecto_pct',
+    'Intervalo_Q1_Q3_pct'
+  )]
+
+  tabla_contexto <- tabla_panel[, c(
+    'Codigo',
+    'Prevalencia_pct',
+    'Presencia',
+    'Posicion_relativa'
+  )]
+
+} else {
+
+  tabla_abundancia <- NULL
+  tabla_contexto <- NULL
+}
+
+if (!is.null(tabla_abundancia)) {
+  crear_tabla_word_informes(
+    tabla_abundancia,
+    titulo = 'Abundancias funcionales predichas',
+    tamano = 8.5
+  )
+} else {
+  knitr::asis_output(
+    'No hay entradas de este perfil en el panel.\n\n'
+  )
+}
+```
+
+```{r}
+if (!is.null(tabla_contexto)) {
+  crear_tabla_word_informes(
+    tabla_contexto,
+    titulo = 'Prevalencia y contextualización',
+    tamano = 8.5
+  )
+}
+```
+
+\newpage
+
+## Ciclo del nitrógeno
+
+### Rutas metabólicas
+
+```{r}
+tabla_panel <- ficha$picrust2_panel[['N']]
+
+tabla_panel <- tabla_panel[tabla_panel$perfil == 'pathways', , drop = FALSE]
+
+if (nrow(tabla_panel) > 0) {
+
+  tabla_panel <- presentar_tabla_funcional_informes(
+    tabla_panel,
+    tipo = 'picrust2'
+  )
+
+  # Dividir la información en dos tablas
+  # para evitar columnas excesivamente estrechas.
+
+  tabla_abundancia <- tabla_panel[, c(
+    'Codigo',
+    'Funcion',
+    'Invernadero_pct',
+    'Mediana_proyecto_pct',
+    'Intervalo_Q1_Q3_pct'
+  )]
+
+  tabla_contexto <- tabla_panel[, c(
+    'Codigo',
+    'Prevalencia_pct',
+    'Presencia',
+    'Posicion_relativa'
+  )]
+
+} else {
+
+  tabla_abundancia <- NULL
+  tabla_contexto <- NULL
+}
+
+if (!is.null(tabla_abundancia)) {
+  crear_tabla_word_informes(
+    tabla_abundancia,
+    titulo = 'Abundancias funcionales predichas',
+    tamano = 8.5
+  )
+} else {
+  knitr::asis_output(
+    'No hay entradas de este perfil en el panel.\n\n'
+  )
+}
+```
+
+```{r}
+if (!is.null(tabla_contexto)) {
+  crear_tabla_word_informes(
+    tabla_contexto,
+    titulo = 'Prevalencia y contextualización',
+    tamano = 8.5
+  )
+}
+```
+
+### Enzimas (EC)
+
+```{r}
+tabla_panel <- ficha$picrust2_panel[['N']]
+
+tabla_panel <- tabla_panel[tabla_panel$perfil == 'EC', , drop = FALSE]
+
+if (nrow(tabla_panel) > 0) {
+
+  tabla_panel <- presentar_tabla_funcional_informes(
+    tabla_panel,
+    tipo = 'picrust2'
+  )
+
+  # Dividir la información en dos tablas
+  # para evitar columnas excesivamente estrechas.
+
+  tabla_abundancia <- tabla_panel[, c(
+    'Codigo',
+    'Funcion',
+    'Invernadero_pct',
+    'Mediana_proyecto_pct',
+    'Intervalo_Q1_Q3_pct'
+  )]
+
+  tabla_contexto <- tabla_panel[, c(
+    'Codigo',
+    'Prevalencia_pct',
+    'Presencia',
+    'Posicion_relativa'
+  )]
+
+} else {
+
+  tabla_abundancia <- NULL
+  tabla_contexto <- NULL
+}
+
+if (!is.null(tabla_abundancia)) {
+  crear_tabla_word_informes(
+    tabla_abundancia,
+    titulo = 'Abundancias funcionales predichas',
+    tamano = 8.5
+  )
+} else {
+  knitr::asis_output(
+    'No hay entradas de este perfil en el panel.\n\n'
+  )
+}
+```
+
+```{r}
+if (!is.null(tabla_contexto)) {
+  crear_tabla_word_informes(
+    tabla_contexto,
+    titulo = 'Prevalencia y contextualización',
+    tamano = 8.5
+  )
+}
+```
+
+### Ortólogos KEGG (KO)
+
+```{r}
+tabla_panel <- ficha$picrust2_panel[['N']]
+
+tabla_panel <- tabla_panel[tabla_panel$perfil == 'KO', , drop = FALSE]
+
+if (nrow(tabla_panel) > 0) {
+
+  tabla_panel <- presentar_tabla_funcional_informes(
+    tabla_panel,
+    tipo = 'picrust2'
+  )
+
+  # Dividir la información en dos tablas
+  # para evitar columnas excesivamente estrechas.
+
+  tabla_abundancia <- tabla_panel[, c(
+    'Codigo',
+    'Funcion',
+    'Invernadero_pct',
+    'Mediana_proyecto_pct',
+    'Intervalo_Q1_Q3_pct'
+  )]
+
+  tabla_contexto <- tabla_panel[, c(
+    'Codigo',
+    'Prevalencia_pct',
+    'Presencia',
+    'Posicion_relativa'
+  )]
+
+} else {
+
+  tabla_abundancia <- NULL
+  tabla_contexto <- NULL
+}
+
+if (!is.null(tabla_abundancia)) {
+  crear_tabla_word_informes(
+    tabla_abundancia,
+    titulo = 'Abundancias funcionales predichas',
+    tamano = 8.5
+  )
+} else {
+  knitr::asis_output(
+    'No hay entradas de este perfil en el panel.\n\n'
+  )
+}
+```
+
+```{r}
+if (!is.null(tabla_contexto)) {
+  crear_tabla_word_informes(
+    tabla_contexto,
+    titulo = 'Prevalencia y contextualización',
+    tamano = 8.5
+  )
+}
+```
+
+\newpage
+
+## Ciclo del fósforo
+
+### Rutas metabólicas
+
+```{r}
+tabla_panel <- ficha$picrust2_panel[['P']]
+
+tabla_panel <- tabla_panel[tabla_panel$perfil == 'pathways', , drop = FALSE]
+
+if (nrow(tabla_panel) > 0) {
+
+  tabla_panel <- presentar_tabla_funcional_informes(
+    tabla_panel,
+    tipo = 'picrust2'
+  )
+
+  # Dividir la información en dos tablas
+  # para evitar columnas excesivamente estrechas.
+
+  tabla_abundancia <- tabla_panel[, c(
+    'Codigo',
+    'Funcion',
+    'Invernadero_pct',
+    'Mediana_proyecto_pct',
+    'Intervalo_Q1_Q3_pct'
+  )]
+
+  tabla_contexto <- tabla_panel[, c(
+    'Codigo',
+    'Prevalencia_pct',
+    'Presencia',
+    'Posicion_relativa'
+  )]
+
+} else {
+
+  tabla_abundancia <- NULL
+  tabla_contexto <- NULL
+}
+
+if (!is.null(tabla_abundancia)) {
+  crear_tabla_word_informes(
+    tabla_abundancia,
+    titulo = 'Abundancias funcionales predichas',
+    tamano = 8.5
+  )
+} else {
+  knitr::asis_output(
+    'No hay entradas de este perfil en el panel.\n\n'
+  )
+}
+```
+
+```{r}
+if (!is.null(tabla_contexto)) {
+  crear_tabla_word_informes(
+    tabla_contexto,
+    titulo = 'Prevalencia y contextualización',
+    tamano = 8.5
+  )
+}
+```
+
+### Enzimas (EC)
+
+```{r}
+tabla_panel <- ficha$picrust2_panel[['P']]
+
+tabla_panel <- tabla_panel[tabla_panel$perfil == 'EC', , drop = FALSE]
+
+if (nrow(tabla_panel) > 0) {
+
+  tabla_panel <- presentar_tabla_funcional_informes(
+    tabla_panel,
+    tipo = 'picrust2'
+  )
+
+  # Dividir la información en dos tablas
+  # para evitar columnas excesivamente estrechas.
+
+  tabla_abundancia <- tabla_panel[, c(
+    'Codigo',
+    'Funcion',
+    'Invernadero_pct',
+    'Mediana_proyecto_pct',
+    'Intervalo_Q1_Q3_pct'
+  )]
+
+  tabla_contexto <- tabla_panel[, c(
+    'Codigo',
+    'Prevalencia_pct',
+    'Presencia',
+    'Posicion_relativa'
+  )]
+
+} else {
+
+  tabla_abundancia <- NULL
+  tabla_contexto <- NULL
+}
+
+if (!is.null(tabla_abundancia)) {
+  crear_tabla_word_informes(
+    tabla_abundancia,
+    titulo = 'Abundancias funcionales predichas',
+    tamano = 8.5
+  )
+} else {
+  knitr::asis_output(
+    'No hay entradas de este perfil en el panel.\n\n'
+  )
+}
+```
+
+```{r}
+if (!is.null(tabla_contexto)) {
+  crear_tabla_word_informes(
+    tabla_contexto,
+    titulo = 'Prevalencia y contextualización',
+    tamano = 8.5
+  )
+}
+```
+
+### Ortólogos KEGG (KO)
+
+```{r}
+tabla_panel <- ficha$picrust2_panel[['P']]
+
+tabla_panel <- tabla_panel[tabla_panel$perfil == 'KO', , drop = FALSE]
+
+if (nrow(tabla_panel) > 0) {
+
+  tabla_panel <- presentar_tabla_funcional_informes(
+    tabla_panel,
+    tipo = 'picrust2'
+  )
+
+  # Dividir la información en dos tablas
+  # para evitar columnas excesivamente estrechas.
+
+  tabla_abundancia <- tabla_panel[, c(
+    'Codigo',
+    'Funcion',
+    'Invernadero_pct',
+    'Mediana_proyecto_pct',
+    'Intervalo_Q1_Q3_pct'
+  )]
+
+  tabla_contexto <- tabla_panel[, c(
+    'Codigo',
+    'Prevalencia_pct',
+    'Presencia',
+    'Posicion_relativa'
+  )]
+
+} else {
+
+  tabla_abundancia <- NULL
+  tabla_contexto <- NULL
+}
+
+if (!is.null(tabla_abundancia)) {
+  crear_tabla_word_informes(
+    tabla_abundancia,
+    titulo = 'Abundancias funcionales predichas',
+    tamano = 8.5
+  )
+} else {
+  knitr::asis_output(
+    'No hay entradas de este perfil en el panel.\n\n'
+  )
+}
+```
+
+```{r}
+if (!is.null(tabla_contexto)) {
+  crear_tabla_word_informes(
+    tabla_contexto,
+    titulo = 'Prevalencia y contextualización',
+    tamano = 8.5
+  )
+}
+```
+
+\newpage
+
+## Ciclo del azufre
+
+### Rutas metabólicas
+
+```{r}
+tabla_panel <- ficha$picrust2_panel[['S']]
+
+tabla_panel <- tabla_panel[tabla_panel$perfil == 'pathways', , drop = FALSE]
+
+if (nrow(tabla_panel) > 0) {
+
+  tabla_panel <- presentar_tabla_funcional_informes(
+    tabla_panel,
+    tipo = 'picrust2'
+  )
+
+  # Dividir la información en dos tablas
+  # para evitar columnas excesivamente estrechas.
+
+  tabla_abundancia <- tabla_panel[, c(
+    'Codigo',
+    'Funcion',
+    'Invernadero_pct',
+    'Mediana_proyecto_pct',
+    'Intervalo_Q1_Q3_pct'
+  )]
+
+  tabla_contexto <- tabla_panel[, c(
+    'Codigo',
+    'Prevalencia_pct',
+    'Presencia',
+    'Posicion_relativa'
+  )]
+
+} else {
+
+  tabla_abundancia <- NULL
+  tabla_contexto <- NULL
+}
+
+if (!is.null(tabla_abundancia)) {
+  crear_tabla_word_informes(
+    tabla_abundancia,
+    titulo = 'Abundancias funcionales predichas',
+    tamano = 8.5
+  )
+} else {
+  knitr::asis_output(
+    'No hay entradas de este perfil en el panel.\n\n'
+  )
+}
+```
+
+```{r}
+if (!is.null(tabla_contexto)) {
+  crear_tabla_word_informes(
+    tabla_contexto,
+    titulo = 'Prevalencia y contextualización',
+    tamano = 8.5
+  )
+}
+```
+
+### Enzimas (EC)
+
+```{r}
+tabla_panel <- ficha$picrust2_panel[['S']]
+
+tabla_panel <- tabla_panel[tabla_panel$perfil == 'EC', , drop = FALSE]
+
+if (nrow(tabla_panel) > 0) {
+
+  tabla_panel <- presentar_tabla_funcional_informes(
+    tabla_panel,
+    tipo = 'picrust2'
+  )
+
+  # Dividir la información en dos tablas
+  # para evitar columnas excesivamente estrechas.
+
+  tabla_abundancia <- tabla_panel[, c(
+    'Codigo',
+    'Funcion',
+    'Invernadero_pct',
+    'Mediana_proyecto_pct',
+    'Intervalo_Q1_Q3_pct'
+  )]
+
+  tabla_contexto <- tabla_panel[, c(
+    'Codigo',
+    'Prevalencia_pct',
+    'Presencia',
+    'Posicion_relativa'
+  )]
+
+} else {
+
+  tabla_abundancia <- NULL
+  tabla_contexto <- NULL
+}
+
+if (!is.null(tabla_abundancia)) {
+  crear_tabla_word_informes(
+    tabla_abundancia,
+    titulo = 'Abundancias funcionales predichas',
+    tamano = 8.5
+  )
+} else {
+  knitr::asis_output(
+    'No hay entradas de este perfil en el panel.\n\n'
+  )
+}
+```
+
+```{r}
+if (!is.null(tabla_contexto)) {
+  crear_tabla_word_informes(
+    tabla_contexto,
+    titulo = 'Prevalencia y contextualización',
+    tamano = 8.5
+  )
+}
+```
+
+### Ortólogos KEGG (KO)
+
+```{r}
+tabla_panel <- ficha$picrust2_panel[['S']]
+
+tabla_panel <- tabla_panel[tabla_panel$perfil == 'KO', , drop = FALSE]
+
+if (nrow(tabla_panel) > 0) {
+
+  tabla_panel <- presentar_tabla_funcional_informes(
+    tabla_panel,
+    tipo = 'picrust2'
+  )
+
+  # Dividir la información en dos tablas
+  # para evitar columnas excesivamente estrechas.
+
+  tabla_abundancia <- tabla_panel[, c(
+    'Codigo',
+    'Funcion',
+    'Invernadero_pct',
+    'Mediana_proyecto_pct',
+    'Intervalo_Q1_Q3_pct'
+  )]
+
+  tabla_contexto <- tabla_panel[, c(
+    'Codigo',
+    'Prevalencia_pct',
+    'Presencia',
+    'Posicion_relativa'
+  )]
+
+} else {
+
+  tabla_abundancia <- NULL
+  tabla_contexto <- NULL
+}
+
+if (!is.null(tabla_abundancia)) {
+  crear_tabla_word_informes(
+    tabla_abundancia,
+    titulo = 'Abundancias funcionales predichas',
+    tamano = 8.5
+  )
+} else {
+  knitr::asis_output(
+    'No hay entradas de este perfil en el panel.\n\n'
+  )
+}
+```
+
+```{r}
+if (!is.null(tabla_contexto)) {
+  crear_tabla_word_informes(
+    tabla_contexto,
+    titulo = 'Prevalencia y contextualización',
+    tamano = 8.5
+  )
+}
+```
+
+
+---
+
+**Fin de la ficha técnica individualizada.**
+
